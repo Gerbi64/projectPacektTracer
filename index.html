@@ -379,3 +379,46 @@ if(shotDialog) shotDialog.addEventListener('click',function(e){if(e.target===sho
 })();
 </script>
 </html>
+<style id="all-screenshots-clickable">
+/* All embedded screenshots are clickable and visibly indicate enlargement */
+img { cursor: zoom-in; }
+#shotDialog.open { display:flex !important; }
+#shotDialog { cursor: zoom-out; }
+#shotLarge { max-width: min(96vw, 1600px) !important; max-height: 92vh !important; width:auto !important; height:auto !important; object-fit:contain !important; cursor: zoom-out; }
+</style>
+<script id="universal-screenshot-enlargement">
+(function(){
+  function openImage(img){
+    if(typeof window.openShot === 'function'){
+      window.openShot(img);
+      return;
+    }
+    var dlg=document.getElementById('shotDialog');
+    var large=document.getElementById('shotLarge');
+    if(!dlg || !large) return;
+    large.src=img.currentSrc||img.src;
+    large.alt=img.alt||'צילום מסך בהגדלה';
+    dlg.classList.add('open');
+    dlg.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+  }
+  document.addEventListener('click',function(e){
+    var img=e.target && e.target.closest ? e.target.closest('img') : null;
+    if(!img) return;
+    // If image is inside a link, don't navigate away; show the image enlarged instead.
+    e.preventDefault();
+    openImage(img);
+  },true);
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ') && e.target && e.target.tagName==='IMG'){
+      e.preventDefault();
+      openImage(e.target);
+    }
+  });
+  document.querySelectorAll('img').forEach(function(img){
+    img.setAttribute('tabindex','0');
+    img.setAttribute('role','button');
+    img.setAttribute('aria-label',(img.alt||'צילום מסך')+' — לחץ להגדלה');
+  });
+})();
+</script>
