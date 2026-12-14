@@ -1,0 +1,187 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>קורס מנטור – פרויקט Packet Tracer י״ד</title>
+<style>
+body{margin:0;background:#f3f6fa;color:#202b38;font:16px/1.7 Arial,sans-serif}header{background:linear-gradient(120deg,#10263d,#1769aa);color:white;padding:35px}header h1{font-size:2.3em;margin:5px 0}.wrap{max-width:1250px;margin:auto;padding:20px;display:grid;grid-template-columns:260px 1fr;gap:20px}nav,.card{background:white;border:1px solid #d7e0e9;border-radius:13px;padding:16px}nav{position:sticky;top:10px;height:90vh;overflow:auto}nav a{display:block;padding:6px;color:#14547f;text-decoration:none}nav a:hover{background:#eaf3fb}main{min-width:0}.card{margin-bottom:16px}h2{color:#10263d}h3{color:#14547f}table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border:1px solid #d7e0e9;padding:8px;text-align:right;vertical-align:top}th{background:#eaf1f7}pre{direction:ltr;text-align:left;white-space:pre-wrap;background:#10263d;color:#e8f3ff;padding:13px;border-radius:9px;overflow:auto}details{border:1px solid #d7e0e9;border-radius:8px;padding:9px;margin:8px 0}summary{cursor:pointer;font-weight:bold;color:#14547f}.note{background:#fff6df;border-right:4px solid #c18a19;padding:12px;margin:12px 0}.good{background:#eaf7f0;border-right:4px solid #16845b;padding:12px;margin:12px 0}.diagram{background:#f7fbff;border:1px solid #cbd8e5;border-radius:10px;padding:14px;text-align:center}.node{display:inline-block;background:#e1effa;border:2px solid #1769aa;border-radius:9px;padding:10px 16px;margin:7px}.arrow{color:#1769aa;font-weight:bold}.tag{display:inline-block;background:#e8f2fa;border-radius:20px;padding:3px 9px;margin:3px;font-size:.85em}.metric-link{color:#14547f;text-decoration:none;font-weight:bold;cursor:pointer;border:1px solid #c5dced}.metric-link:hover,.metric-link:focus{background:#d4eafa;text-decoration:underline;outline:2px solid #1769aa;outline-offset:1px}.small{color:#64748b;font-size:.9em}button{background:#1769aa;color:white;border:0;border-radius:7px;padding:9px;cursor:pointer}@media(max-width:850px){.wrap{display:block}nav{position:relative;height:auto;margin-bottom:15px}}@media print{nav,button{display:none}.wrap{display:block}body{background:white}}
+</style>
+<header><div>רשתות תקשורת ואבטחת מידע · הנדסאים · כיתה י״ד</div><h1>קורס מנטור מלא לפרויקט גמר ב־Cisco Packet Tracer</h1><p>12 יחידות לימוד עצמאיות: הסברים, פירושי מונחים, טופולוגיות, תצורות לדוגמה, תרגילים, פתרונות, שאלות בוחן וראיות לספר הפרויקט.</p><a class="tag metric-link" href="#trace" title="מעבר למפת דרישות הפרויקט">3 סניפים</a><a class="tag metric-link" href="#u1" title="מעבר לאפיון סניפים ומחלקות">18 מחלקות</a><a class="tag metric-link" href="#u2" title="מעבר לתכנון כתובות ומחשבים">144 מחשבים לפחות</a><a class="tag metric-link" href="#rubric" title="מעבר למחוון הבודק">הדרכה + בדיקה</a>
+<meta name="NetsparkQuiltingResult" total-length="50209" removed="0" rules-found="w2655,w3390,w2577,w3012,w17521,w30270,w73,w21809,w30844,w30303,w2685,w17254,w30964,w21217,w16714,w30143,w30144,w30661,w30581,w16749,w19577,w5579,w5580,w21054,r2142s-49p1,w5418,w4754,w1696,w21864,w31056,w17345,w30220,w30210,w18883,w30971,w30972,w20349,w30453,w30436,w30437,r1956s52p2,w21351,w21277,w17903,w30433,w30434,w19891,w30450,w12021" />
+</header>
+<div class="wrap"><nav><b>תוכן העניינים</b><input id="find" placeholder="חיפוש יחידה" style="width:95%;padding:8px"><div id="links">
+<a href="#method">שיטת העבודה</a><a href="#trace">מפת דרישות</a>
+<a href="#u1">01 אפיון</a><a href="#u2">02 כתובות ו־Subnetting</a><a href="#u3">03 טופולוגיה וציוד</a><a href="#u4">04 VLAN ו־Trunk</a><a href="#u5">05 L3 ו־HSRP</a><a href="#u6">06 STP ו־EtherChannel</a><a href="#u7">07 OSPF</a><a href="#u8">08 WAN, BGP ו־VPN</a><a href="#u9">09 שירותי רשת</a><a href="#u10">10 IPv6</a><a href="#u11">11 DMZ, Firewall ו־NAT</a><a href="#u12">12 WLAN, בדיקות והגנה</a><a href="#book">ספר הפרויקט</a><a href="#ai">שילוב AI</a><a href="#rubric">מחוון בודק</a><a href="#glossary">מילון מונחים</a><a href="#refs">מקורות והערות</a></div></nav><main>
+<section id="method" class="card"><h2>שיטת העבודה בקורס</h2><div class="good"><b>כלל מנחה:</b> הסטודנט מתכנן, מגדיר, בודק, מתעד ומסביר. אין להסתפק בהעתקת פקודות או בצילום טופולוגיה.</div><ol><li>מטרות ותנאי קדם.</li><li>הסבר כל מושג ופירוש ראשי תיבות.</li><li>תרשים טופולוגיה ותכנון לפני הגדרה.</li><li>מימוש מדורג ב־Packet Tracer.</li><li>בדיקות תקינות ופלטי show.</li><li>תרגיל עצמאי, פתרון מנחה ושאלות בוחן.</li><li>תיעוד ראיות לספר הפרויקט.</li></ol><p class="small">הקורס מבוסס על מסמך ההנחיות שהועלה (ספטמבר 2020, שאלון 735918) ועל מסמך שילוב AI. יש לוודא מול המוסד אם פורסמו עדכונים רשמיים.</p></section>
+<section id="trace" class="card"><h2>מפת דרישות מול יחידות לימוד</h2><table><tr><th>סעיפי המקור</th><th>דרישה</th><th>יחידות</th><th>ראיות</th></tr>
+<tr><td>1–4</td><td>שלושה סניפים, WAN, BGP, OSPF/EIGRP ברשת ספקים</td><td>1,3,7,8</td><td>תרשים WAN, AS, שכנויות ומסלולים</td></tr><tr><td>5–6</td><td>Collapsed Core עם מתגי L3 ויתירות שכבות 2/3</td><td>3,5,6</td><td>תרשים, STP, HSRP</td></tr><tr><td>7–8</td><td>סניף IPv6 מלא ו־OSPF רב־אזורי כולל Virtual Link</td><td>7,10</td><td>Prefix, שכנויות וניתוב IPv6</td></tr><tr><td>9–10, 22.12</td><td>אינטרנט ו־NAT סטטי, דינמי ו־Overload</td><td>8,11</td><td>טבלת תרגומים ובדיקות</td></tr><tr><td>11–18</td><td>Inside/Outside/DMZ, Firewall/ASA, SSH, STP, BPDU/Root Guard, DHCP Snooping, HSRP, WLAN</td><td>5,6,11,12</td><td>ACL, תרשימים ופלטי show</td></tr><tr><td>20–21</td><td>בכל סניף 6 מחלקות × 8 מחשבים לפחות; שירותים; DMZ ושרתים בסניף הראשי</td><td>1,2,3,9,11</td><td>רשימת ציוד, כתובות ובדיקות שירות</td></tr><tr><td>22.1–22.19</td><td>Hostname, Banner, סיסמאות, IP היררכי, SSH/AAA, VLAN/Trunk/VTP, Port Security, DHCP, ACL/CBAC, EtherChannel, ניתוב ואימייל</td><td>2,4–9,11</td><td>תצורות וראיות</td></tr><tr><td>23</td><td>תוספות: יתירות, ISP/DSL, DNS ושני WEB, Remote Access VPN</td><td>5,8,9,12</td><td>תרשים ספק ובדיקות</td></tr></table><div class="note">סעיפי 23 מוגדרים במסמך כתוספות. אין להציגם כדרישות חובה באותו מעמד ללא בדיקת הנחיות המוסד. המסמך שהועלה הוא משנת 2020.</div></section>
+
+<section id="u1" class="card"><h2>אפיון הארגון וניתוח דרישות</h2><span class="tag">תוצר: מסמך אפיון</span>
+<h3>מושגים ופירושים</h3><p>Requirement = דרישה; Stakeholder = בעל עניין; Availability = זמינות; Redundancy = יתירות; Scalability = יכולת התרחבות.</p><h3>הסבר והנחיה למרצה</h3><p>לפני Packet Tracer מגדירים ארגון, שלושה סניפים באזורים שונים, שש מחלקות בכל סניף ולפחות שמונה מחשבים במחלקה. לכל סניף אופי/תפקיד/מבנה משלו; אין להעתיק סניף אחד לאחר.</p>
+<h3>טופולוגיה / המחשה</h3><div class="diagram">ציירו תרשים עליון: מטה ראשי עם שרתים ו־DMZ; סניף שני; סניף שלישי. סמנו שש מחלקות בכל אתר. כתבו לכל מחלקה שירותים וצרכי גישה.</div><h3>תכנון ומימוש לדוגמה</h3>אין עדיין פקודות. הכינו טבלת דרישות: צורך עסקי, דרישה טכנית, סיכון, דרך בדיקה. הפרידו בין חובה, תוספת והנחת תכנון.
+<h3>בדיקות אימות</h3><p>הסטודנט יגיש תיאור חברה, תפקיד כל סניף, רשימת מחלקות, משתמשים, שירותים, דרישות וקריטריוני קבלה.</p><h3>משימת סטודנט</h3><p>בחרו ארגון מקורי. כתבו 10 דרישות עסקיות ו־10 טכניות. לכל דרישה כתבו בדיקה מדידה.</p>
+<details><summary>פתרון מנחה / נקודות לבדיקה</summary><p>דוגמה: עובד כספים בסניף ב׳ יגיע לשרת ERP במטה; מחשב אורח לא יגיע אליו. הוכחה: בדיקת שירות מוצלחת לעובד וניסיון חסום לאורח לצד כלל ACL/Firewall.</p></details>
+<details><summary>שאלות בוחן</summary><p>מדוע מאפיינים לפני בחירת ציוד? מה ההבדל בין זמינות ליתירות? כיצד תוכיחו שהסניפים אינם העתקים?</p></details>
+<h3>תרחיש בוחן מעשי</h3><p>הבודק מוסיף מחלקה בסניף השני. הסטודנט צריך לפרט לפני ביצוע אילו VLAN, כתובות, DHCP, פורטים, הרשאות ותיעוד יש לעדכן.</p><div class="good"><b>ראיות לספר הפרויקט:</b> אודות החברה, דרישות הארגון, חלופות, רשימת סניפים ומחלקות.</div></section>
+<section id="u2" class="card"><h2>תכנון כתובות IPv4, Subnetting ו־VLAN Plan</h2><span class="tag">תוצר: טבלת כתובות מלאה</span>
+<h3>מושגים ופירושים</h3><p>IP = כתובת לוגית; Subnet = תת־רשת; Prefix/Mask = אורך/מסכת רשת; Gateway = שער ברירת מחדל; DHCP Scope = טווח הקצאה; Broadcast Domain = תחום שידור.</p><h3>הסבר והנחיה למרצה</h3><p>מתחילים מבלוק פרטי ראשי, מחלקים בלוקים ייחודיים לסניפים, ואז תתי־רשתות למחלקות, ניהול, שרתים, אורחים וקישורי תשתית. יש לכלול שער, שרתים, מדפסות ועתודת צמיחה.</p>
+<h3>טופולוגיה / המחשה</h3><div class="diagram">תרשים היררכיה: בלוק ארגוני → בלוק סניף → תת־רשת לכל VLAN. דוגמת VLAN: 10 הנהלה, 20 כספים, 30 משאבי אנוש, 40 שיווק, 50 מכירות, 60 תמיכה, 90 ניהול, 100 אורחים.</div><h3>תכנון ומימוש לדוגמה</h3>דוגמה בלבד: /28 כולל 16 כתובות IPv4, בדרך כלל 14 שימושיות. אין להעתיק מסכה בלי לחשב מספר תחנות ועתודה. /29 מספק 6 שימושיות; /27 מספק 30.
+<h3>בדיקות אימות</h3><p>לכל רשת יש לתעד Network, Mask/Prefix, טווח שימושי, Broadcast, Gateway, DHCP range, DNS וכתובות שמורות. יש להימנע מרשתות חופפות בין סניפים.</p><h3>משימת סטודנט</h3><p>הקצו כתובות למחלקה עם 8 מחשבים, מדפסת, שער ו־2 כתובות עתודה. בחרו /29, /28 או /27 והסבירו.</p>
+<details><summary>פתרון מנחה / נקודות לבדיקה</summary><p>נדרשות 12 כתובות שימושיות. /29 אינו מספיק (6); /28 מספיק (14) אם אין התקנים נוספים; /27 נותן 30 ועתודה גדולה יותר.</p></details>
+<details><summary>שאלות בוחן</summary><p>מה ההבדל בין כתובת רשת, Host ו־Broadcast? מה קורה אם Gateway שגוי? מדוע לא כדאי לחפוף רשתות ב־VPN?</p></details>
+<h3>תרחיש בוחן מעשי</h3><p>הבוחן משנה את גודל המחלקה מ־8 ל־22 תחנות. הסטודנט מחשב מחדש Prefix, DHCP range והשפעתו על טבלאות וניתוב.</p><div class="good"><b>ראיות לספר הפרויקט:</b> טבלת IP/VLAN מלאה, חישובי Subnetting, כתובות שרתים, טווחי DHCP והנחות.</div></section>
+<section id="u3" class="card"><h2>טופולוגיה פיזית, לוגית ובחירת ציוד</h2><span class="tag">תוצר: שני תרשימים לכל סניף</span>
+<h3>מושגים ופירושים</h3><p>Physical Topology = מיקום התקנים, כבלים, מבנים וקומות; Logical Topology = VLAN, כתובות וניתוב; Access = שכבת חיבור קצה; Distribution = שכבת הפצה; Core = ליבת רשת; Collapsed Core = איחוד Core ו־Distribution.</p><h3>הסבר והנחיה למרצה</h3><p>לכל סניף בוחרים שלושה מבנים/קומות או קומה גדולה, חדר תקשורת, מתגי Access, קישורי uplink, נתב/Firewall, שרתים, מדפסות ונקודות אלחוט. בוחרים רק דגמים הקיימים בגרסת הסימולטור.</p>
+<h3>טופולוגיה / המחשה</h3><div class="diagram"><div class='diagram'><div class='node'>Core / Distribution</div><div class='arrow'>↓ uplinks</div><div class='node'>Access Switches</div><div class='arrow'>↓</div><div class='node'>PC · Printer · AP</div></div>מודל שלוש שכבות. בסניף Collapsed Core מאחד את שתי השכבות העליונות במתגי L3.</div><h3>תכנון ומימוש לדוגמה</h3>אין פקודות. סמנו בכל קו שני קצוות, מספר ממשק, סוג מדיה/מהירות, יתירות וייעוד. שמות התקנים יהיו לוגיים: סוג, אתר ומספר.
+<h3>בדיקות אימות</h3><p>הגישו תרשים פיזי ותרשים לוגי נפרדים, רשימת ציוד, מפרט, Hostname ומשמעות הקיצורים.</p><h3>משימת סטודנט</h3><p>ציירו סניף ראשי עם 6 מחלקות, 3 שכבות, שרתים ו־DMZ; ציירו בנפרד תרשים לוגי עם VLAN ושערים.</p>
+<details><summary>פתרון מנחה / נקודות לבדיקה</summary><p>פיזי עונה איפה ואיך מחובר; לוגי עונה לאיזו רשת שייך כל התקן וכיצד תעבורת IP זורמת. מודל היררכי מאפשר הרחבה ואיתור תקלות.</p></details>
+<details><summary>שאלות בוחן</summary><p>מה ההבדל בין תרשים פיזי ללוגי? מתי מתאים Collapsed Core? היכן נקודת כשל יחידה?</p></details>
+<h3>תרחיש בוחן מעשי</h3><p>הבוחן מנתק uplink יחיד. הסטודנט מצביע על ההשפעה הצפויה ומראה אם קיים מסלול חלופי.</p><div class="good"><b>ראיות לספר הפרויקט:</b> טופולוגיה פיזית, לוגית, חלוקת ציוד, מפרט וטבלת Hostname.</div></section>
+<section id="u4" class="card"><h2>VLAN, Access Port, Trunk, VTP ו־Inter-VLAN Routing</h2><span class="tag">תוצר: הפרדת מחלקות וניתוב ביניהן</span>
+<h3>מושגים ופירושים</h3><p>VLAN = רשת מקומית וירטואלית; Access Port = פורט קצה ב־VLAN אחד; Trunk = קישור למספר VLAN; 802.1Q = תיוג VLAN; Native VLAN = VLAN לא מתויג ב־Trunk; VTP = הפצת מידע VLAN; SVI = ממשק VLAN לוגי.</p><h3>הסבר והנחיה למרצה</h3><p>VLAN יוצר Broadcast Domain נפרד. Trunk מעביר כמה VLAN-ים בין מתגים. Trunk אינו מבצע ניתוב. כדי לתקשר בין VLAN-ים נדרש Router-on-a-Stick או מתג L3 עם SVI.</p>
+<h3>טופולוגיה / המחשה</h3><div class="diagram"><div class='diagram'><div class='node'>Switch A</div> ⇄ <b>Trunk 802.1Q</b> ⇄ <div class='node'>Switch B</div><p>PC VLAN 10 ↔ PC VLAN 10; PC VLAN 20 ↔ PC VLAN 20</p></div></div><h3>תכנון ומימוש לדוגמה</h3><pre>vlan 10
+ name MANAGEMENT
+vlan 20
+ name FINANCE
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+interface gi0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+show vlan brief
+show interfaces trunk</pre>VTP דורש תכנון Domain, Mode, Version וסיסמה; שינוי לא מבוקר עלול להפיץ VLAN שגוי. תחביר תלוי בדגם.
+<h3>בדיקות אימות</h3><p>בדקו שיוך פורט, VLAN פעיל, VLAN מותר ב־Trunk, SVI up/up, שערי תחנות וניתוב. בדקו תחנות באותו VLAN ובין VLAN-ים.</p><h3>משימת סטודנט</h3><p>הקימו שני מתגים, שני VLAN-ים ותחנות בכל VLAN. הוכיחו תקשורת באותו VLAN, ואז הוסיפו Inter-VLAN Routing.</p>
+<details><summary>פתרון מנחה / נקודות לבדיקה</summary><p>אם PC ב־VLAN 10 לא מגיע ל־VLAN 20, בדקו IP/Mask/Gateway, שיוך פורט, Trunk allowed VLAN, SVI/תתי־ממשק ומצב ניתוב.</p></details>
+<details><summary>שאלות בוחן</summary><p>האם Trunk מנתב? מה תפקיד Native VLAN? מה ההבדל בין Access ל־Trunk? מה הסיכון ב־VTP?</p></details>
+<h3>תרחיש בוחן מעשי</h3><p>הבוחן משנה פורט של תחנה ל־VLAN שגוי או מסיר VLAN מרשימת Trunk. על הסטודנט לאתר באמצעות show ולתקן.</p><div class="good"><b>ראיות לספר הפרויקט:</b> טבלת VLAN, תצורות Access/Trunk, פלט show ובדיקות Ping.</div></section>
+<section id="u5" class="card"><h2>מתגי שכבה 3, Collapsed Core ו־HSRP</h2><span class="tag">תוצר: שער וירטואלי ויתירות</span>
+<h3>מושגים ופירושים</h3><p>Layer 2 Switch = העברת מסגרות לפי MAC; Layer 3 Switch = גם ניתוב IP; HSRP = Hot Standby Router Protocol, שער וירטואלי Active/Standby; Failover = מעבר בעת כשל; Preempt = חזרה לתפקיד Active לפי עדיפות.</p><h3>הסבר והנחיה למרצה</h3><p>מתג L3 מבצע Inter-VLAN Routing באמצעות SVI ו־ip routing. HSRP נותן לתחנות שער וירטואלי. הוא אינו מחליף יתירות קישורים, חשמל או תכנון מלא של נקודות כשל.</p>
+<h3>טופולוגיה / המחשה</h3><div class="diagram"><div class='diagram'><div class='node'>Virtual Gateway 10.10.10.1</div><p>↙　　　　　　　　　↘</p><div class='node'>L3-A Active</div><div class='node'>L3-B Standby</div><p>↓ תחנות VLAN</p></div></div><h3>תכנון ומימוש לדוגמה</h3><pre>ip routing
+interface vlan 10
+ ip address 10.10.10.2 255.255.255.0
+ standby 10 ip 10.10.10.1
+ standby 10 priority 110
+ standby 10 preempt
+show standby brief</pre>במתג השני כתובת SVI ייחודית, אותה כתובת וירטואלית ועדיפות נמוכה יותר. לבדוק תמיכה בדגם.
+<h3>בדיקות אימות</h3><p>בדקו show standby brief, ממשקי SVI, טבלת ניתוב, Ping לשער ו־Failover על ידי כיבוי ממשק/מתג Active.</p><h3>משימת סטודנט</h3><p>בנו שני מתגי L3, VLAN ותחנות. הגדירו HSRP, נתקו Active, בדקו מעבר והחזירו אותו.</p>
+<details><summary>פתרון מנחה / נקודות לבדיקה</summary><p>תשובה: התחנות משתמשות בכתובת וירטואלית; לכל מתג כתובת ממשק משלו. HSRP אינו מגן על מתג Access. Collapsed Core מצמצם ציוד אך מגדיל השפעת כשל של הרכיב המרכזי.</p></details>
+<details><summary>שאלות בוחן</summary><p>מה ההבדל בין כתובת פיזית לווירטואלית? מה קורה אם אין תקשורת בין עמיתי HSRP? מהו Split-Brain?</p></details>
+<h3>תרחיש בוחן מעשי</h3><p>הבוחן מכבה את Active ושואל כיצד התחנות ממשיכות להשתמש באותו Gateway; אחר כך משנה Priority.</p><div class="good"><b>ראיות לספר הפרויקט:</b> תרשים Collapsed Core, כתובות SVI, תצורת HSRP, פלט ומעבר Active.</div></section>
+<section id="u6" class="card"><h2>STP, EtherChannel ואבטחת שכבה 2</h2><span class="tag">תוצר: מניעת לולאות ועמידות קישורים</span>
+<h3>מושגים ופירושים</h3><p>STP = Spanning Tree Protocol למניעת לולאות; Root Bridge = מתג ייחוס; BPDU = הודעת בקרה; PortFast = האצת פורט קצה; BPDU Guard = השבתת פורט PortFast אם מתקבל BPDU; Root Guard = מניעת בחירת Root לא רצוי; EtherChannel = איגוד קישורים; LACP = פרוטוקול איגוד תקני; Port Security = הגבלת MAC; DHCP Snooping = סינון DHCP לפי אמינות פורט.</p><h3>הסבר והנחיה למרצה</h3><p>לולאת שכבה 2 עלולה לגרום Broadcast Storm וטבלאות MAC לא יציבות. STP חוסם לוגית נתיב עודף. PortFast אינו לקישור מתגים. EtherChannel דורש התאמה בשני הצדדים.</p>
+<h3>טופולוגיה / המחשה</h3><div class="diagram"><div class='diagram'><div class='node'>SW1 Root</div><p>↙　　　↘</p><div class='node'>SW2</div> ⇄ <div class='node'>SW3</div><p>קישור אחד נחסם לוגית ע״י STP</p></div></div><h3>תכנון ומימוש לדוגמה</h3><pre>spanning-tree vlan 10 root primary
+interface fa0/10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 2
+!
+interface range gi0/1-2
+ channel-group 1 mode active
+show spanning-tree
+show etherchannel summary</pre>DHCP Snooping: הפעלת snooping ל־VLAN וסימון Trusted רק לכיוון שרת DHCP מורשה. פקודות תלויות בדגם.
+<h3>בדיקות אימות</h3><p>בדקו Root Bridge, פורט חסום, EtherChannel bundled, Port Security ו־DHCP Snooping. בדקו שלא הופעל PortFast בקישור Switch-to-Switch.</p><h3>משימת סטודנט</h3><p>בנו משולש מתגים, קבעו Root, הוסיפו EtherChannel, Port Security ו־BPDU Guard לפורט קצה.</p>
+<details><summary>פתרון מנחה / נקודות לבדיקה</summary><p>BPDU Guard מגן על PortFast ומגיב ל־BPDU; Root Guard מונע קבלת Superior BPDU והשתלטות Root דרך פורט מוגן. LACP active/passive חייבים להיות תואמים.</p></details>
+<details><summary>שאלות בוחן</summary><p>מהי Broadcast Storm? כיצד STP בוחר Root? מדוע PortFast מסוכן בקישור בין מתגים? מה היתרון של EtherChannel?</p></details>
+<h3>תרחיש בוחן מעשי</h3><p>הבוחן מחבר מתג לא מורשה לפורט קצה או מנתק אחד מחברי EtherChannel. הסטודנט מסביר ומאבחן.</p><div class="good"><b>ראיות לספר הפרויקט:</b> פלט STP, Root, EtherChannel, Port Security ו־DHCP Snooping.</div></section>
+<section id="u7" class="card"><h2>OSPF רב־אזורי, Virtual Link וניתוב פנימי</h2><span class="tag">תוצר: ניתוב פנימי דינמי</span>
+<h3>מושגים ופירושים</h3><p>OSPF = Open Shortest Path First, ניתוב Link-State; Area = אזור; Area 0 = Backbone; ABR = Area Border Router; Virtual Link = קישור לוגי ל־Area 0 דרך Transit Area; EIGRP = פרוטוקול ניתוב פנימי של Cisco; Passive Interface = ללא שכנות בממשק; Summarization = סיכום מסלולים.</p><h3>הסבר והנחיה למרצה</h3><p>OSPF בונה תמונת טופולוגיה ומחשב מסלולים. Area 0 הוא עמוד השדרה. Virtual Link הוא פתרון לחיבור אזור שאינו מחובר ישירות ל־Area 0, דרך אזור מעבר; עדיף תכנון Backbone תקין כאשר אפשר.</p>
+<h3>טופולוגיה / המחשה</h3><div class="diagram"><div class='diagram'><div class='node'>Area 1</div> ⇄ <div class='node'>Area 0 Backbone</div> ⇄ <div class='node'>Area 2</div><p>ABR בכל גבול אזור</p></div></div><h3>תכנון ומימוש לדוגמה</h3><pre>router ospf 10
+ router-id 1.1.1.1
+ network 10.10.10.0 0.0.0.255 area 0
+ network 10.10.20.0 0.0.0.255 area 1
+ passive-interface gi0/0
+!
+show ip ospf neighbor
+show ip route ospf</pre>Virtual Link לדוגמה על ABR: <code>area 1 virtual-link 2.2.2.2</code>; יש להגדיר קישור תואם בצד השני ולוודא Transit Area תקין.
+<h3>בדיקות אימות</h3><p>בדקו שכנויות FULL, Area, Router ID, מסלולים, Passive Interface ו־Summarization. שכנות עלולה להיכשל בגלל Area, timers, אימות, MTU או קישוריות.</p><h3>משימת סטודנט</h3><p>הקימו Area 0 ו־Area 1. תכננו Area 2 מנותק והדגימו Virtual Link אם נתמך. תעדו שכנויות וטבלאות ניתוב.</p>
+<details><summary>פתרון מנחה / נקודות לבדיקה</summary><p>Virtual Link מחבר לוגית ABR-ים דרך Transit Area שאינה Stub. Passive Interface מונע יצירת שכנות אך עשוי לפרסם את הרשת. Summarization מקטין טבלאות ועדכונים.</p></details>
+<details><summary>שאלות בוחן</summary><p>מה תפקיד Area 0? מהו ABR? מתי נדרש Virtual Link? מה ההבדל בין OSPF ל־EIGRP?</p></details>
+<h3>תרחיש בוחן מעשי</h3><p>הבוחן משנה Area בממשק אחד. הסטודנט מאבחן שכנות שלא עולה בעזרת show ip ospf interface ו־neighbor.</p><div class="good"><b>ראיות לספר הפרויקט:</b> תרשים אזורים, Router IDs, תצורת Virtual Link, שכנויות וטבלת ניתוב.</div></section>
+<section id="u8" class="card"><h2>WAN, BGP, ISP ו־VPN</h2><span class="tag">תוצר: קישוריות בין סניפים</span>
+<h3>מושגים ופירושים</h3><p>WAN = רשת מרחבית; ISP = ספק אינטרנט; AS = Autonomous System, מערכת אוטונומית; BGP = Border Gateway Protocol בין AS; eBGP = BGP בין AS שונים; VPN = רשת פרטית וירטואלית; Site-to-Site = מנהרה בין אתרים; Remote Access = חיבור משתמש מרוחק; IPsec = אבטחת תעבורת IP.</p><h3>הסבר והנחיה למרצה</h3><p>לפי המסמך WAN פעיל עם BGP. לפחות שני סניפים יחוברו גם ב־VPN עבור תקשורת בין כתובות פרטיות. פרוטוקול הניתוב בתוך AS-ים של ספקים: OSPF או EIGRP. סעיף 22.17 דורש ניתוב סטטי מהסניף לכיוון WAN, כדי לא להעביר את מידע הניתוב הפנימי לרשת העולמית.</p>
+<h3>טופולוגיה / המחשה</h3><div class="diagram"><div class='diagram'><div class='node'>AS 65001 · מטה</div> ⇄ <div class='node'>ISP / WAN · BGP</div><p>↙　　　　　　　　　↘</p><div class='node'>AS 65002 · סניף 2</div><div class='node'>AS 65003 · סניף 3</div><p>מנהרת VPN בין שני אתרים לפחות</p></div></div><h3>תכנון ומימוש לדוגמה</h3><pre>router bgp 65001
+ neighbor 192.0.2.2 remote-as 65002
+ network 10.10.0.0 mask 255.255.0.0
+!
+show ip bgp summary
+show ip bgp
+show ip route</pre>192.0.2.0/24 הוא טווח תיעוד, לא כתובת ציבורית אמיתית. Prefix יפורסם רק אם קיים בטבלת הניתוב בדיוק מתאים.
+<h3>בדיקות אימות</h3><p>לפני BGP בדקו IP בין שכנים ו־TCP 179. בדקו Established, Prefix-ים ונתיבים. ב־VPN בדקו פרמטרים תואמים, רשתות מעניינות, הצפנה ואימות. פקודות crypto לא נתמכות בכל דגם Packet Tracer.</p><h3>משימת סטודנט</h3><p>חברו שלושה אתרים דרך ספק מדומה. הקימו שכנויות BGP, פרסמו רשתות נדרשות, הקימו VPN בין שני אתרים והוכיחו תקשורת פרטית.</p>
+<details><summary>פתרון מנחה / נקודות לבדיקה</summary><p>OSPF הוא IGP פנימי; BGP מחליף נתיבים בין AS. Established הוא מצב שכנות BGP פעילה. Site-to-Site מחבר שערים; Remote Access מחבר משתמש. אין לפרסם מידע פנימי מיותר לספק.</p></details>
+<details><summary>שאלות בוחן</summary><p>מדוע BGP ולא OSPF בין AS? מה יכול למנוע Established? מה ההבדל בין שני סוגי VPN? כיצד תוכיחו שה־VPN פעיל?</p></details>
+<h3>תרחיש בוחן מעשי</h3><p>הבוחן מנתק קישור WAN, משנה AS או חוסם TCP 179. הסטודנט מזהה את מקור הכשל ומוכיח התאוששות.</p><div class="good"><b>ראיות לספר הפרויקט:</b> תרשים WAN/AS, שכנויות, Prefix-ים, פלט BGP, תרשים VPN ובדיקות.</div></section>
+<section id="u9" class="card"><h2>שירותי רשת: DHCP, DNS, NTP, SYSLOG, AAA, WEB, EMAIL, FTP</h2><span class="tag">תוצר: שירותים מוכחים בכל סניף</span>
+<h3>מושגים ופירושים</h3><p>DHCP = הקצאת כתובות; DNS = תרגום שמות; NTP = סנכרון זמן; SYSLOG = איסוף לוגים; AAA = אימות, הרשאה ותיעוד; WEB = שרת HTTP/HTTPS; EMAIL = דואר (SMTP לשליחה, POP3/IMAP לקבלה); FTP = העברת קבצים, לא מוצפנת כברירת מחדל.</p><h3>הסבר והנחיה למרצה</h3><p>בכל סניף: DHCP, NTP שמסתנכרן מול שרת NTP ראשי בסניף הראשי, SYSLOG ו־AAA. בסניף הראשי ב־DMZ: DNS, EMAIL, WEB, NTP, FTP ו־AAA. יש להגדיר חשבון דואר על שני מחשבים בכל מחלקה בכל סניף.</p>
+<h3>טופולוגיה / המחשה</h3><div class="diagram"><div class='diagram'><div class='node'>סניף ראשי – שרתי DMZ</div><p>DNS · EMAIL · WEB · NTP · FTP · AAA</p><div class='arrow'>↑ VPN / WAN</div><div class='node'>סניף 2: DHCP · NTP · SYSLOG · AAA</div><div class='node'>סניף 3: DHCP · NTP · SYSLOG · AAA</div></div></div><h3>תכנון ומימוש לדוגמה</h3>DHCP Relay לדוגמה בממשק VLAN: <code>ip helper-address 10.10.90.10</code>. יש להגדיר Pool עם Network, Mask, Default Gateway, DNS והחרגות. שרת מרוחק דורש Relay. ב־Packet Tracer שירותים מוגדרים לעיתים בלשונית Services בשרת.
+<h3>בדיקות אימות</h3><p>בדקו ipconfig /all, פתרון שם DNS, זמן NTP, הודעת SYSLOG, כניסת AAA, גלישה ל־WEB ושליחת דואר. תעדו שירות אחד בכל פעם.</p><h3>משימת סטודנט</h3><p>הקימו DHCP לשלוש מחלקות בשני סניפים, DNS, NTP מרכזי, SYSLOG, AAA וחשבונות דואר. הוכיחו שליחה וקבלה בין סניפים.</p>
+<details><summary>פתרון מנחה / נקודות לבדיקה</summary><p>DHCP מקצה פרטי רשת; DNS פותר שמות. Relay מעביר בקשת DHCP לרשת אחרת. NTP מסייע לתיאום אירועים בלוגים. FTP רגיל אינו מצפין סיסמה/תוכן.</p></details>
+<details><summary>שאלות בוחן</summary><p>מה ההבדל DHCP/DNS? למה צריך Relay? מה תפקיד NTP בתחקור? מה ההבדל AAA מסיסמת Enable?</p></details>
+<h3>תרחיש בוחן מעשי</h3><p>הבוחן משנה DNS שמוגדר ב־DHCP Pool או מפסיק שרת NTP. הסטודנט מאבחן את השפעת השינוי.</p><div class="good"><b>ראיות לספר הפרויקט:</b> טבלת שרתים, כתובות, Pools, DNS, NTP, SYSLOG, AAA, חשבונות דואר וצילומי בדיקה.</div></section>
+<section id="u10" class="card"><h2>IPv6 – סניף שלם</h2><span class="tag">תוצר: רשת סניף IPv6 מקצה לקצה</span>
+<h3>מושגים ופירושים</h3><p>IPv6 = פרוטוקול IP בכתובות 128 סיביות; Prefix = מזהה רשת; Link-Local = כתובת מקומית לקישור; SLAAC = תצורה אוטומטית בעזרת Router Advertisement; DHCPv6 = הקצאת תצורה ב־IPv6; Neighbor Discovery = גילוי שכנים ונתבים; Dual Stack = IPv4 ו־IPv6 יחד.</p><h3>הסבר והנחיה למרצה</h3><p>סעיף 7 דורש סניף אחד כולו בכתובות IPv6. יש לכלול תחנות, VLAN, ממשקי ניתוב, שרתים ושירותים לפי יכולת הסימולטור; לא מספיק להגדיר כתובת IPv6 למחשב אחד.</p>
+<h3>טופולוגיה / המחשה</h3><div class="diagram"><div class='diagram'><div class='node'>סניף IPv6</div><p>VLAN 10 · 2001:db8:10:10::/64</p><p>VLAN 20 · 2001:db8:10:20::/64</p><p>VLAN 30 · 2001:db8:10:30::/64</p></div>2001:db8::/32 שמור לתיעוד ודוגמאות, לא לאינטרנט ציבורי.</div><h3>תכנון ומימוש לדוגמה</h3><pre>ipv6 unicast-routing
+interface gi0/0
+ ipv6 address 2001:db8:10:10::1/64
+ no shutdown
+!
+show ipv6 interface brief
+show ipv6 route
+ping 2001:db8:10:10::10</pre>
+<h3>בדיקות אימות</h3><p>בדקו כתובות Prefix, Link-Local, שער, שכנות, ניתוב IPv6 ותקשורת בין VLAN-ים/סניפים. בדקו תמיכה ב־DHCPv6/SLAAC בדגם.</p><h3>משימת סטודנט</h3><p>תכננו Prefix נפרד לכל VLAN בסניף. הגדירו ממשקי ניתוב ותחנות, שירותים ותקשורת. תעדו כל רכיב שאינו תומך ב־IPv6 בסימולטור.</p>
+<details><summary>פתרון מנחה / נקודות לבדיקה</summary><p>כתובת IPv6 באורך 128 סיביות. Link-Local לתקשורת באותו קישור. SLAAC מבוסס Router Advertisements; DHCPv6 מספק תצורה דרך שרת. Dual Stack מפעיל IPv4 ו־IPv6 במקביל.</p></details>
+<details><summary>שאלות בוחן</summary><p>מדוע סניף IPv6 אינו מסתכם במחשב יחיד? מה ההבדל בין SLAAC ל־DHCPv6? מהו Prefix /64?</p></details>
+<h3>תרחיש בוחן מעשי</h3><p>הבוחן משנה Prefix או שער IPv6. הסטודנט מאתר את הרשת שאינה נגישה ומתקן.</p><div class="good"><b>ראיות לספר הפרויקט:</b> טבלת IPv6 Prefix, ממשקים, שערים, פלט show ipv6 ובדיקות.</div></section>
+<section id="u11" class="card"><h2>אבטחה: Inside, Outside, DMZ, Firewall/ASA, ACL, NAT, SSH, AAA</h2><span class="tag">תוצר: מדיניות אבטחה מוכחת</span>
+<h3>מושגים ופירושים</h3><p>Firewall = חומת אש; Inside = רשת פנימית; Outside = רשת חיצונית; DMZ = Demilitarized Zone, אזור מופרד לשרתים חשופים; ACL = רשימת בקרת גישה; CBAC = Context-Based Access Control, סינון Stateful של Cisco; NAT = תרגום כתובות; PAT/Overload = שיתוף כתובת לפי פורטים; SSH = ניהול מוצפן.</p><h3>הסבר והנחיה למרצה</h3><p>DMZ אינה רק VLAN נוסף או שרת המחובר לאינטרנט. זהו אזור אמון נפרד. מפרסמים רק שירותים נדרשים ומגבילים יזימת חיבורים מה־DMZ ל־Inside. יש לממש Firewall, רצוי ASA, באחד הסניפים לפחות לפי המסמך ובכפוף לתמיכת Packet Tracer.</p>
+<h3>טופולוגיה / המחשה</h3><div class="diagram"><div class='diagram'><div class='node'>INSIDE – עובדים ושרתים פנימיים</div> ⇄ <div class='node'>Firewall</div> ⇄ <div class='node'>OUTSIDE – ISP</div><p>Firewall נוסף/ממשק ייעודי אל <b>DMZ – WEB · DNS · MAIL</b></p></div></div><h3>תכנון ומימוש לדוגמה</h3>דוגמת ACL רעיונית בלבד: <pre>ip access-list extended GUEST-OUT
+ permit udp any any eq 53
+ permit tcp any any eq 80
+ permit tcp any any eq 443
+ deny ip any 10.10.0.0 0.0.255.255
+ permit ip any any
+show access-lists</pre>יש להתאים סדר, כתובות, DNS/DHCP, כיוון ממשק ושירותים. ACL אינה תחליף מלא ל־Firewall Stateful. NAT: Static מיפוי קבוע; Dynamic Pool; Overload/PAT שיתוף כתובת באמצעות פורטים.
+<h3>בדיקות אימות</h3><p>בדקו תעבורה מותרת וחסומה ממקורות שונים. בדקו ACL counters, NAT translations, SSH, AAA וכללי Firewall. ודאו שאין גישה חופשית מ־DMZ ל־Inside.</p><h3>משימת סטודנט</h3><p>הציבו שרת WEB ב־DMZ, מחשב עובד ב־Inside ותחנת Outside. אפשרו HTTP/HTTPS לשרת, חסמו גישה ישירה למחשב הפנימי, ותעדו גם הצלחה וגם חסימה.</p>
+<details><summary>פתרון מנחה / נקודות לבדיקה</summary><p>מדוע WEB ציבורי ב־DMZ? NAT אינו מנגנון אבטחה מלא. SSH עדיף על Telnet כי הוא מצפין. Least Privilege = הרשאות מינימליות נחוצות בלבד. Stateful Firewall עוקב אחר מצב חיבור.</p></details>
+<details><summary>שאלות בוחן</summary><p>מה ההבדל בין Static NAT ל־PAT? מה ההבדל ACL ל־Stateful Firewall? מדוע אין לפתוח את כל התעבורה ל־DMZ?</p></details>
+<h3>תרחיש בוחן מעשי</h3><p>הבוחן מאפשר פורט לא נכון ב־ACL או מוסיף כלל רחב מדי. הסטודנט מזהה את ההרשאה העודפת ומתקן.</p><div class="good"><b>ראיות לספר הפרויקט:</b> תרשים אזורים, טבלת ACL, תצורות NAT לכל שיטה, SSH/AAA ובדיקות גישה.</div></section>
+<section id="u12" class="card"><h2>WLAN, בדיקות אינטגרציה, תקלות והגנה</h2><span class="tag">תוצר: פרויקט שניתן להציג ולתחזק</span>
+<h3>מושגים ופירושים</h3><p>SSID = שם רשת אלחוטית; Access Point = נקודת גישה; WPA2/WPA3 = תקני אבטחת Wi-Fi; Guest Network = רשת אורחים; Acceptance Test = בדיקת קבלה; Baseline = מצב בסיס מתועד.</p><h3>הסבר והנחיה למרצה</h3><p>לפחות סניף אחד כולל WLAN לעובדים ולאורחים. מומלץ להפריד SSID/VLAN ולהחיל מדיניות שמונעת מאורחים גישה לרשת הפנימית. יש לבדוק תמיכת אבטחה בדגם AP.</p>
+<h3>טופולוגיה / המחשה</h3><div class="diagram"><div class='diagram'><div class='node'>Access Point</div><p>↙　　　　　　　　　↘</p><div class='node'>SSID Staff · VLAN עובדים</div><div class='node'>SSID Guest · VLAN אורחים</div><p>Guest → Internet only; אין גישה לשרתים פנימיים</p></div></div><h3>תכנון ומימוש לדוגמה</h3>אין פקודת Cisco אחידה לכל AP ב־Packet Tracer. יש להגדיר SSID, אבטחה, VLAN/חיבור קווי ומדיניות רשת לפי ממשק ההתקן שנבחר.
+<h3>בדיקות אימות</h3><p>מטריצת בדיקות: תחנה באותו VLAN, בין VLAN, בין סניפים, אינטרנט, DMZ, אורחים, יתירות, DHCP/DNS/NTP/SYSLOG/AAA/EMAIL. אבחון מלמטה למעלה: פיזי → שכבה 2 → שכבה 3 → שירותים → אבטחה.</p><h3>משימת סטודנט</h3><p>הבוחן מוסיף מחלקה בסניף 2, משנה DNS ומנתק קישור WAN. הסטודנט מסביר השפעה, מתכנן שינויים, מגדיר, בודק ומתעד.</p>
+<details><summary>פתרון מנחה / נקודות לבדיקה</summary><p>פתרון: בדיקת קישור, VLAN/Trunk, כתובת/Gateway, טבלת ניתוב, ACL/Firewall, שירות DNS ואז בדיקה חוזרת. הוכחת אורחים: גישה מוצלחת לאינטרנט וניסיון חסום לשרת פנימי.</p></details>
+<details><summary>שאלות בוחן</summary><p>תאר מסלול חבילה מסניף 2 לשרת WEB ב־DMZ. כיצד תבדיל בין תקלה בניתוב ל־ACL? מה תעשה אם סימולטור אינו תומך בתכונה?</p></details>
+<h3>תרחיש בוחן מעשי</h3><p>הבודק רשאי לבקש הוספת רכיב עד רמת מחלקה/סניף, הקמת ניתוב ואבטחה, או להחדיר תקלה. התלמיד חייב לבצע ולהסביר.</p><div class="good"><b>ראיות לספר הפרויקט:</b> מטריצת בדיקות, צילומי מסך, תקלות מכוונות, תיקונים, ספר פרויקט ומצגת הגנה.</div></section>
+<section id="book" class="card"><h2>ספר הפרויקט – המבנה לפי מסמך ההנחיות</h2><p>לפי המסמך שהועלה, ספר הפרויקט מהווה 30% מהציון הסופי וכולל את הנושאים שבוצעו בפועל בסימולטור.</p><ol><li>דף שער: מוסד, שם פרויקט, מגיש, ת״ז, שנה ומנחה.</li><li>תוכן עניינים.</li><li>מבוא.</li><li>אודות החברה.</li><li>דרישות הארגון מהרשת.</li><li>בחירות וחלופות.</li><li>רשימת סניפים ופירוט מחלקות.</li><li>טופולוגיה פיזית – מומלץ שרטוטי מבנים מציאותיים.</li><li>טופולוגיה לוגית.</li><li>חלוקת ציוד.</li><li>מפרט ציוד.</li><li>טבלת שמות להתקנים ופירוש הקיצורים.</li><li>טבלאות VLAN/IP.</li><li>טבלת סיסמאות – אין להפיץ סודות אמיתיים.</li><li>טבלת אימיילים.</li><li>פקודות.</li><li>ביבליוגרפיה.</li></ol><div class='note'>כל פרק חייב לשקף את המימוש בפועל. הבחינו בין תוכנן, הוגדר, נבדק בהצלחה ולא נתמך בסימולטור.</div></section>
+<section id="ai" class="card"><h2>שילוב AI ו־VIBE CODING</h2><p>מסמך "שילוב AI בפרויקט" מדגיש שימוש בכלי AI, VIBE CODING, חשיבה יצירתית ופתרון בעיות. יש לתעד מה הציע הכלי, מה הסטודנט שינה וכיצד אימת.</p><h3>פרומפט לתכנון</h3><pre>פעל כמדריך רשתות. נתח את דרישות הארגון שאצרף.
+אל תמציא נתונים חסרים; הפרד הנחות משאלות.
+הצע חלופות טופולוגיה, VLAN, כתובות, ציוד וסיכונים.
+התאם לדרישות פרויקט י״ד ולמגבלות Packet Tracer.
+לכל הצעה ציין כיצד לבדוק אותה בסימולטור.</pre><h3>פרומפט לבדיקת פקודה</h3><pre>הסבר את פקודת Cisco: פירוש כל פרמטר, מצב CLI,
+התקן וממשק, השפעה, בדיקת הצלחה ותקלות נפוצות.
+ציין במפורש שיש לבדוק תמיכה בדגם ובגרסת הסימולטור.</pre><h3>פרומפט לבוחן</h3><pre>פעל כבוחן פרויקט י״ד. השווה את התכנון לדרישות.
+לכל דרישה סמן: ראיה קיימת / חסרה / לא מומשה / לא ניתן לאמת.
+נסח שאלות עומק ותרחישי תקלות. אל תמציא ציון ללא מחוון רשמי.</pre><div class='note'>AI אינו תחליף להבנה. אין להציג פקודה כאילו נבדקה אם לא נבדקה. אין להזין סיסמאות או פרטי גישה אמיתיים. מסמך ה־AI שהועלה מציין אפשרות לבונוס של עד 20 נקודות בכפוף לתנאים המופיעים בו; יש לאמת מול המוסד.</div></section>
+<section id="rubric" class="card"><h2>מחוון עבודה פנימי למרצה/בודק</h2><p>אינו מחוון ציונים רשמי; כלי לווידוא עקיבות והבנה.</p><table><tr><th>תחום</th><th>מה לבדוק</th><th>שאלת עומק</th><th>ראיה</th></tr><tr><td>תכנון</td><td>דרישות, חלופות, כתובות וטופולוגיות</td><td>מדוע בחרת בארכיטקטורה?</td><td>ספר ותרשימים</td></tr><tr><td>שכבה 2</td><td>VLAN, Trunk, STP, EtherChannel</td><td>מה יקרה בניתוק קישור?</td><td>show ובדיקת כשל</td></tr><tr><td>שכבה 3</td><td>Inter-VLAN, OSPF, HSRP, IPv6</td><td>הצג מסלול חבילה</td><td>טבלת ניתוב ו־Ping</td></tr><tr><td>WAN</td><td>BGP, VPN, ISP</td><td>מה ההבדל בין BGP ל־OSPF?</td><td>שכנויות ומסלולים</td></tr><tr><td>אבטחה</td><td>DMZ, ACL, NAT, SSH, AAA, WLAN</td><td>הוכח שאורח לא מגיע ל־Inside</td><td>בדיקה מותרת וחסומה</td></tr><tr><td>שירותים</td><td>DHCP, DNS, NTP, SYSLOG, EMAIL</td><td>מה תבדוק כששם אינו נפתר?</td><td>בדיקת שירות</td></tr><tr><td>הבנה אישית</td><td>יכולת שינוי ותיקון</td><td>הוסף VLAN ותקן תקלה</td><td>ביצוע חי</td></tr></table><h3>צ'קליסט בדיקה</h3><div id="checks">
+<label><input type="checkbox"> 3 סניפים ו־6 מחלקות בכל אחד; 8 מחשבים לפחות בכל מחלקה.</label><br><label><input type="checkbox"> אין העתקה זהה של סניף אחד לאחר.</label><br><label><input type="checkbox"> טבלאות כתובות ו־VLAN מלאות.</label><br><label><input type="checkbox"> כל פרוטוקול מוכח בפלט מתאים.</label><br><label><input type="checkbox"> קיימות בדיקות תעבורה מותרת וחסומה.</label><br><label><input type="checkbox"> קיימים תרחישי כשל והתאוששות.</label><br><label><input type="checkbox"> הספר תואם לקובץ Packet Tracer.</label><br><label><input type="checkbox"> הסטודנט מסוגל להסביר ולשנות את המימוש בעצמו.</label></div></section>
+<section id="glossary" class="card"><h2>מילון מושגים מהיר</h2><p>חפש פירוש:</p><input id="gq" placeholder="DMZ, BGP, OSPF, HSRP…"><div id="gloss">
+<details><summary>DMZ</summary><p>Demilitarized Zone – אזור רשת מופרד לשרתים הנגישים מבחוץ, עם מדיניות מעבר מוגבלת.</p></details>
+<details><summary>BGP</summary><p>Border Gateway Protocol – פרוטוקול ניתוב בין מערכות אוטונומיות.</p></details>
+<details><summary>OSPF</summary><p>Open Shortest Path First – פרוטוקול ניתוב פנימי מסוג Link-State.</p></details>
+<details><summary>HSRP</summary><p>Hot Standby Router Protocol – שער ברירת מחדל וירטואלי עם Active/Standby.</p></details>
+<details><summary>STP</summary><p>Spanning Tree Protocol – מניעת לולאות שכבה 2.</p></details>
+<details><summary>VLAN</summary><p>Virtual LAN – הפרדה לוגית של רשת מקומית.</p></details>
+<details><summary>ACL</summary><p>Access Control List – כללי Permit/Deny לסינון תעבורה.</p></details>
+<details><summary>NAT/PAT</summary><p>Network Address Translation / Port Address Translation – תרגום כתובות, לעיתים עם שיתוף כתובת לפי פורטים.</p></details>
+<details><summary>AAA</summary><p>Authentication, Authorization, Accounting – אימות, הרשאה ותיעוד.</p></details>
+<details><summary>DHCP Snooping</summary><p>הגנה מפני שרת DHCP מתחזה באמצעות Trusted/Untrusted ports.</p></details>
+<details><summary>EtherChannel</summary><p>איגוד קישורים פיזיים לקישור לוגי אחד.</p></details>
+<details><summary>IPv6</summary><p>גרסת IP עם כתובות באורך 128 סיביות.</p></details>
+<details><summary>VPN</summary><p>Virtual Private Network – רשת פרטית וירטואלית מעל תשתית משותפת.</p></details>
+<details><summary>VTP</summary><p>VLAN Trunking Protocol – הפצת מידע VLAN בין מתגי Cisco.</p></details>
+<details><summary>VIBE CODING</summary><p>שימוש בשפה טבעית ובכלי AI ליצירת קוד/תצורה, תוך בדיקה והבנה אנושית.</p></details></div></section>
+<section id="refs" class="card"><h2>מקורות והערות מקצועיות</h2><ol><li>הנחיות לפרויקט גמר להנדסאים – י״ד רשתות תקשורת, מנהל מדע וטכנולוגיה, ספטמבר 2020, שאלון 735918 – המסמך שסופק בשיחה.</li><li>שילוב AI בפרויקט – המסמך שסופק בשיחה.</li><li><a href="https://www.netacad.com/" target="_blank">Cisco Networking Academy</a></li><li><a href="https://www.cisco.com/c/en/us/support/docs.html" target="_blank">Cisco Documentation</a></li><li><a href="https://www.rfc-editor.org/" target="_blank">RFC Editor</a></li><li><a href="https://skillsforall.com/" target="_blank">Cisco Skills for All</a></li></ol><div class="note"><b>תאימות:</b> Packet Tracer אינו מממש כל תכונה של ציוד אמיתי. התמיכה תלויה בגרסה ובדגם. אם פקודה נדחית, בדקו דגם, מצב CLI ותחביר. אם תכונה אינה נתמכת, תעדו מגבלה ואל תטענו למימוש שלא בוצע. כל כתובות הדוגמה הן לצורכי לימוד בלבד.</div></section>
+<footer class="small">מדריך לימודי למרצה ולסטודנט · יש לאמת גרסת הנחיות ותמיכת סימולטור לפני הגשה.</footer>
+</main></div>
+<script>
+document.getElementById('find').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('#links a').forEach(a=>a.style.display=a.textContent.toLowerCase().includes(q)?'block':'none')});
+const gq=document.getElementById('gq');if(gq){gq.addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('#gloss details').forEach(d=>d.style.display=d.textContent.toLowerCase().includes(q)?'block':'none')});}
+</script></html>
