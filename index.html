@@ -7,6 +7,62 @@ body{margin:0;background:#f3f6fa;color:#202b38;font:16px/1.7 Arial,sans-serif}he
 .advanced{border-right:5px solid #1769aa;background:#fbfdff}.advanced h4{color:#124d78;margin-top:18px}.advanced details{background:#f7fbff}.advanced .note{background:#fff8e8}
 
 .source-gallery{margin:20px 0;padding:18px;border:2px solid #b8d2e3;border-radius:16px;background:#f5faff}.source-gallery>p{margin-top:4px}.shot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.lab-shot{margin:0;background:white;border:1px solid #d6e2ec;border-radius:12px;overflow:hidden;box-shadow:0 3px 10px #10263d12}.shot-open{display:block;width:100%;padding:0;background:#fff;border-radius:0;cursor:zoom-in}.shot-open img{display:block;width:100%;height:auto;object-fit:contain}.lab-shot figcaption{padding:12px;display:flex;flex-direction:column;gap:5px;color:#24384a}.lab-shot figcaption b{color:#14547f}.lab-shot figcaption span{font-size:.94em}.lab-shot figcaption small{color:#64748b}.shot-dialog{position:fixed;inset:0;z-index:9999;background:#07111eeF;display:none;align-items:center;justify-content:center;padding:12px;overflow:auto}.shot-dialog.open{display:flex}.shot-dialog img{max-width:100%;max-height:96vh;width:auto;height:auto;object-fit:contain;background:white;border-radius:8px}.shot-dialog .close-shot{position:fixed;top:12px;left:12px;background:#fff;color:#10263d;font-size:22px;padding:7px 14px;border-radius:30px;z-index:10000}@media(max-width:700px){.shot-grid{grid-template-columns:1fr}.source-gallery{padding:10px}.lab-shot figcaption{font-size:.95em}}
+.advanced svg text{font-family:Arial,sans-serif}.advanced svg{max-width:100%;height:auto}.advanced table{font-size:.96em}.advanced li{margin:5px 0}
+
+/* סימון ויזואלי אחיד לתוספות החדשות – חומר חדש לסטודנטים */
+#stp-deep, #integration, #validation, #lab75a, #lab75dhcp {
+  border: 3px solid #7c3aed !important;
+  border-right: 9px solid #7c3aed !important;
+  background: linear-gradient(135deg, #f5f0ff 0%, #fff 72%) !important;
+  box-shadow: 0 5px 20px rgba(124,58,237,.16) !important;
+  position: relative;
+  padding-top: 24px !important;
+}
+#stp-deep::before, #integration::before, #validation::before, #lab75a::before, #lab75dhcp::before {
+  content: "✦ חומר חדש – הרחבה שנוספה לאתר";
+  display: inline-block;
+  margin: 0 0 12px 0;
+  padding: 7px 14px;
+  background: #6d28d9;
+  color: #fff;
+  font-weight: 800;
+  font-size: .94rem;
+  border-radius: 7px;
+  letter-spacing: .2px;
+}
+#stp-deep h2, #integration h2, #validation h2, #lab75a h2, #lab75dhcp h2 {
+  color: #4c1d95 !important;
+}
+nav a[href="#stp-deep"], nav a[href="#integration"], nav a[href="#validation"], nav a[href="#lab75a"], nav a[href="#lab75dhcp"] {
+  background: #ede9fe !important;
+  color: #5b21b6 !important;
+  border: 1px solid #8b5cf6 !important;
+  font-weight: 800 !important;
+  border-radius: 6px;
+  padding: 4px 7px;
+}
+@media (prefers-color-scheme: dark) {
+  #stp-deep, #integration, #validation, #lab75a, #lab75dhcp {
+    background: linear-gradient(135deg, #211735 0%, #182235 72%) !important;
+    border-color: #a78bfa !important;
+  }
+  #stp-deep h2, #integration h2, #validation h2, #lab75a h2, #lab75dhcp h2 { color: #ddd6fe !important; }
+  nav a[href="#stp-deep"], nav a[href="#integration"], nav a[href="#validation"], nav a[href="#lab75a"], nav a[href="#lab75dhcp"] {
+    background: #312e81 !important; color: #ede9fe !important; border-color: #a78bfa !important;
+  }
+}
+
+
+/* Branch 1 integrated guide */
+#branch1-full-guide{display:block!important;visibility:visible!important;opacity:1!important;background:#fff;border:2px solid #1769aa;border-right:7px solid #1769aa;border-radius:14px;padding:22px;margin:0 0 22px;box-shadow:0 4px 16px #10263d18;position:relative;z-index:1}
+#branch1-full-guide h2{color:#10263d;font-size:1.65em;margin-top:0}
+#branch1-full-guide h3{color:#14547f;margin-top:24px}
+#branch1-full-guide .branch1-nav{display:flex;flex-wrap:wrap;gap:8px;background:#eaf3fb;padding:12px;border-radius:9px;margin:16px 0}
+#branch1-full-guide .branch1-nav a{display:inline-block;padding:5px 10px;background:#fff;border:1px solid #cbd8e5;border-radius:6px;text-decoration:none}
+#branch1-full-guide table{display:block;overflow-x:auto;max-width:100%}
+#branch1-full-guide pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+#branch1-full-guide svg{max-width:100%;height:auto}
+@media(max-width:850px){#branch1-full-guide{padding:14px}}
 </style>
 /* תיקון קבוע: ניגודיות, מצב hover/focus, ויזואליות ברורה של קישורים וכפתורים */
 <style id="ui-accessibility-fix">
@@ -22,8 +78,253 @@ header .tag:focus{outline:3px solid #f59e0b;outline-offset:2px}
 </style>
 <header><div>רשתות תקשורת ואבטחת מידע · הנדסאים · כיתה י״ד</div><h1>קורס מנטור מלא לפרויקט גמר ב־Cisco Packet Tracer</h1><p>12 יחידות לימוד עצמאיות: הסברים, טופולוגיות, מעבדות מעשיות, מדריך פקודות, פתרונות למרצה, שאלות בוחן, תקלות מכוונות ומחוון הערכה.</p><span class="tag">3 סניפים</span><span class="tag">18 מחלקות</span><span class="tag">144 מחשבים לפחות</span><span class="tag">הדרכה + בדיקה</span></header>
 <div class="wrap"><nav><b>תוכן העניינים</b><input id="find" placeholder="חיפוש יחידה" style="width:95%;padding:8px"/><div id="links">
-<a href="#method">שיטת העבודה</a><a href="#trace">מפת דרישות</a>
-<a href="#u1">01 אפיון</a><a href="#u2">02 כתובות ו־Subnetting</a><a href="#u3">03 טופולוגיה וציוד</a><a href="#u4">04 VLAN ו־Trunk</a><a href="#u5">05 L3 ו־HSRP</a><a href="#u6">06 STP ו־EtherChannel</a><a href="#u7">07 OSPF</a><a href="#u8">08 WAN, BGP ו־VPN</a><a href="#u9">09 שירותי רשת</a><a href="#u10">10 IPv6</a><a href="#u11">11 DMZ, Firewall ו־NAT</a><a href="#u12">12 WLAN, בדיקות והגנה</a><a href="#book">ספר הפרויקט</a><a href="#ai">שילוב AI</a><a href="#rubric">מחוון בודק</a><a href="#glossary">מילון מונחים</a><a href="#lab75a">מעבדה: בניית סניף 2 – VLAN/VTP/STP</a> <a href="#lab75dhcp">מעבדה 7.5 – DHCP Relay והקצאת כתובות</a><a href="#refs">מקורות והערות</a><a href="#lab1">הרחבה מעשית 01</a><a href="#lab2">הרחבה מעשית 02</a><a href="#lab3">הרחבה מעשית 03</a><a href="#lab4">הרחבה מעשית 04</a><a href="#lab5">הרחבה מעשית 05</a><a href="#lab6">הרחבה מעשית 06</a><a href="#lab7">הרחבה מעשית 07</a><a href="#lab8">הרחבה מעשית 08</a><a href="#lab9">הרחבה מעשית 09</a><a href="#lab10">הרחבה מעשית 10</a><a href="#lab11">הרחבה מעשית 11</a><a href="#lab12">הרחבה מעשית 12</a></div></nav><main>
+<a href="#branch1-full-guide" style="font-weight:bold;background:#eaf7f0;border-right:4px solid #16845b">סניף 1 – מדריך מלא</a><a href="#method">שיטת העבודה</a><a href="#trace">מפת דרישות</a>
+<a href="#u1">01 אפיון</a><a href="#u2">02 כתובות ו־Subnetting</a><a href="#u3">03 טופולוגיה וציוד</a><a href="#u4">04 VLAN ו־Trunk</a><a href="#u5">05 L3 ו־HSRP</a><a href="#u6">06 STP ו־EtherChannel</a><a href="#u7">07 OSPF</a><a href="#u8">08 WAN, BGP ו־VPN</a><a href="#u9">09 שירותי רשת</a><a href="#u10">10 IPv6</a><a href="#u11">11 DMZ, Firewall ו־NAT</a><a href="#u12">12 WLAN, בדיקות והגנה</a><a href="#book">ספר הפרויקט</a><a href="#ai">שילוב AI</a><a href="#rubric">מחוון בודק</a><a href="#glossary">מילון מונחים</a><a href="#stp-deep">העמקה ב־STP: בחירת Root, תפקידי פורטים, תרשימים ומעבדות</a><a href="#integration">תרחישי אינטגרציה: EtherChannel L2/L3, OSPF ויתירות</a><a href="#validation">מטריצת בדיקות וקבלה</a><a href="#lab75a">מעבדה: בניית סניף 2 – VLAN/VTP/STP</a> <a href="#lab75dhcp">מעבדה 7.5 – DHCP Relay והקצאת כתובות</a><a href="#refs">מקורות והערות</a><a href="#lab1">הרחבה מעשית 01</a><a href="#lab2">הרחבה מעשית 02</a><a href="#lab3">הרחבה מעשית 03</a><a href="#lab4">הרחבה מעשית 04</a><a href="#lab5">הרחבה מעשית 05</a><a href="#lab6">הרחבה מעשית 06</a><a href="#lab7">הרחבה מעשית 07</a><a href="#lab8">הרחבה מעשית 08</a><a href="#lab9">הרחבה מעשית 09</a><a href="#lab10">הרחבה מעשית 10</a><a href="#lab11">הרחבה מעשית 11</a><a href="#lab12">הרחבה מעשית 12</a></div></nav><main>
+<section id="branch1-full-guide" class="chapter">
+<h2>מדריך מלא ומודרך – בניית סניף 1 בפרויקט Packet Tracer</h2>
+<p class="lead">פרק יישומי מלא לבניית סניף 1 מתוך שלושת הסניפים בפרויקט. העבודה מתבצעת בסדר הנדסי: דרישות → תכנון → טופולוגיה → כתובות → VLAN → ניתוב → שירותים → אבטחה → בדיקות → תיעוד. כל ההגדרות כאן הן דוגמת לימוד; יש להתאים שמות ממשקים לדגם הציוד שב־Packet Tracer.</p>
+<nav class="branch1-nav"><a href="#b1-req">דרישות</a> · <a href="#b1-topo">טופולוגיה</a> · <a href="#b1-ip">כתובות</a> · <a href="#b1-build">שלבי בנייה</a> · <a href="#b1-config">הגדרות CLI</a> · <a href="#b1-tests">בדיקות</a> · <a href="#b1-evidence">תיעוד</a></nav>
+<h3 id="b1-req">1. אפיון ודרישות הסניף</h3>
+<ul>
+<li>סניף ארגוני עם משתמשים במחלקות שונות, שרתים מקומיים, גישה לרשת הארגונית ולסניפים האחרים.</li>
+<li>הפרדת רשתות באמצעות VLAN לפי מחלקה; תעבורה בין VLAN עוברת דרך מתג שכבה 3 (SVI).</li>
+<li>קישור Trunk בין מתגי הגישה למתג הליבה; STP למניעת לולאות.</li>
+<li>EtherChannel מסוג LACP בין מתגים היכן שקיימים שני קישורים פיזיים תואמים.</li>
+<li>ניתוב OSPF אל WAN/סניפים אחרים; הפצת מסלולים פנימיים בצורה מבוקרת.</li>
+<li>DHCP לכל VLAN, DNS פנימי, שירותי שרת לפי דרישות הפרויקט, SSH לניהול, ACL לצמצום גישה.</li>
+<li>בדיקות תקינות, בדיקות שרידות ותיעוד צילומי מסך ופקודות.</li>
+</ul>
+<h3 id="b1-topo">2. טופולוגיה מוצעת – סניף 1</h3>
+<div class="diagram-wrap" style="overflow:auto">
+<svg viewBox="0 0 980 520" role="img" aria-label="תרשים טופולוגיית סניף 1: נתב WAN, זוג מתגי ליבה, מתגי גישה, VLAN ומשתמשים ושרתים" style="width:100%;min-width:650px;height:auto">
+<defs><marker id="b1arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#3b82f6"/></marker></defs>
+<rect x="20" y="18" width="940" height="484" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="385" y="35" width="210" height="55" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="490" y="58" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e3a8a">WAN / נתב R1</text><text x="490" y="77" text-anchor="middle" font-size="12" fill="#1e3a8a">OSPF Area 0</text>
+<rect x="235" y="145" width="220" height="68" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="345" y="172" text-anchor="middle" font-size="16" font-weight="bold" fill="#14532d">CORE-SW1 (L3)</text><text x="345" y="193" text-anchor="middle" font-size="12" fill="#14532d">SVI · STP Root · OSPF</text>
+<rect x="525" y="145" width="220" height="68" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="635" y="172" text-anchor="middle" font-size="16" font-weight="bold" fill="#14532d">CORE-SW2 (L3)</text><text x="635" y="193" text-anchor="middle" font-size="12" fill="#14532d">SVI/יתירות · STP</text>
+<path d="M490 90 L345 145 M490 90 L635 145" stroke="#3b82f6" stroke-width="3" marker-end="url(#b1arr)"/>
+<path d="M455 180 L525 180" stroke="#7c3aed" stroke-width="5"/><text x="490" y="132" text-anchor="middle" font-size="12" fill="#6d28d9">קישור L3 / OSPF</text>
+<rect x="80" y="285" width="205" height="58" rx="9" fill="#fef3c7" stroke="#d97706"/><text x="182" y="309" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400e">ASW-1</text><text x="182" y="328" text-anchor="middle" font-size="12" fill="#92400e">Access · VLAN 10/20</text>
+<rect x="390" y="285" width="205" height="58" rx="9" fill="#fef3c7" stroke="#d97706"/><text x="492" y="309" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400e">ASW-2</text><text x="492" y="328" text-anchor="middle" font-size="12" fill="#92400e">Access · VLAN 30/40</text>
+<rect x="700" y="285" width="205" height="58" rx="9" fill="#fef3c7" stroke="#d97706"/><text x="802" y="309" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400e">ASW-SRV</text><text x="802" y="328" text-anchor="middle" font-size="12" fill="#92400e">Access · VLAN 50</text>
+<path d="M345 213 L182 285 M345 213 L492 285 M635 213 L492 285 M635 213 L802 285" stroke="#2563eb" stroke-width="3"/>
+<path d="M182 343 L182 382 M492 343 L492 382 M802 343 L802 382" stroke="#64748b" stroke-width="2"/>
+<rect x="65" y="382" width="235" height="82" rx="9" fill="#fff" stroke="#94a3b8"/><text x="182" y="405" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">תחנות משתמש</text><text x="182" y="426" text-anchor="middle" font-size="12" fill="#334155">VLAN 10 – הנהלה</text><text x="182" y="445" text-anchor="middle" font-size="12" fill="#334155">VLAN 20 – עובדים</text>
+<rect x="375" y="382" width="235" height="82" rx="9" fill="#fff" stroke="#94a3b8"/><text x="492" y="405" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">תחנות משתמש</text><text x="492" y="426" text-anchor="middle" font-size="12" fill="#334155">VLAN 30 – מעבדה</text><text x="492" y="445" text-anchor="middle" font-size="12" fill="#334155">VLAN 40 – Wi-Fi</text>
+<rect x="685" y="382" width="235" height="82" rx="9" fill="#fff" stroke="#94a3b8"/><text x="802" y="405" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">שרתים</text><text x="802" y="426" text-anchor="middle" font-size="12" fill="#334155">VLAN 50 – Servers</text><text x="802" y="445" text-anchor="middle" font-size="12" fill="#334155">DHCP · DNS · WEB</text>
+</svg></div>
+<p><strong>הערת תכנון:</strong> זהו מודל Collapsed Core לימודי. בפרויקט שבו נדרש Core כפול פעיל/גיבוי, יש להגדיר HSRP/VRRP בהתאם לתמיכת Packet Tracer ולתכנן שער וירטואלי לכל VLAN. אין להעתיק קונפיגורציה ללא התאמת ממשקים.</p>
+<h3 id="b1-ip">3. תכנית כתובות ו־VLAN</h3>
+<table><thead><tr><th>VLAN</th><th>שם</th><th>רשת / מסכה</th><th>שער ברירת מחדל</th><th>טווח DHCP לדוגמה</th></tr></thead><tbody>
+<tr><td>10</td><td>Management</td><td>10.1.10.0/24</td><td>10.1.10.1</td><td>10.1.10.50–200</td></tr>
+<tr><td>20</td><td>Users</td><td>10.1.20.0/24</td><td>10.1.20.1</td><td>10.1.20.50–220</td></tr>
+<tr><td>30</td><td>Lab</td><td>10.1.30.0/24</td><td>10.1.30.1</td><td>10.1.30.50–220</td></tr>
+<tr><td>40</td><td>WiFi</td><td>10.1.40.0/24</td><td>10.1.40.1</td><td>10.1.40.50–220</td></tr>
+<tr><td>50</td><td>Servers</td><td>10.1.50.0/24</td><td>10.1.50.1</td><td>כתובות סטטיות</td></tr>
+<tr><td>99</td><td>Native/Unused</td><td>10.1.99.0/24</td><td>10.1.99.1</td><td>ללא DHCP</td></tr>
+</tbody></table>
+<p>קישור בין CORE-SW1 ל־R1: רשת נקודה־לנקודה לדוגמה 10.1.254.0/30 (R1=10.1.254.1, CORE=10.1.254.2). קישור בין מתגי הליבה: 10.1.254.4/30 אם מוגדר כ־Layer 3. כתובות אלה הן דוגמה ויש לוודא שאין חפיפה עם סניפים 2 ו־3.</p>
+<h3 id="b1-build">4. רצף בנייה ב־Packet Tracer – שלב אחר שלב</h3>
+<ol>
+<li><strong>יצירת קובץ:</strong> פתח Packet Tracer ושמור בשם <code>Branch1.pkt</code>. הצב נתב WAN, מתגי L3, מתגי Access, מחשבים ושרתים.</li>
+<li><strong>חיווט:</strong> חבר PC למתג Access בכבל Copper Straight-Through; מתג Access ל־Core דרך Trunk; Core לנתב בקישור routed; בין מתגים כפולים השתמש בשני קישורים רק אם תוגדר EtherChannel.</li>
+<li><strong>תיעוד שמות:</strong> תן שמות עקביים: R1-BR1, CORE1-BR1, CORE2-BR1, ASW1-BR1. תייג כל קישור עם ממשק וכתובת.</li>
+<li><strong>הגדרת בסיס:</strong> hostname, enable secret, משתמש מקומי, הצפנת סיסמאות, banner, SSH, ללא Telnet.</li>
+<li><strong>יצירת VLAN:</strong> הגדר VLAN 10/20/30/40/50/99 בכל מתג רלוונטי; שייך פורטי משתמש כ־Access.</li>
+<li><strong>Trunk:</strong> הגדר trunk, צמצם allowed VLANs לרשימה נדרשת, קבע native VLAN לא בשימוש, וודא מצב בשני הקצוות.</li>
+<li><strong>STP:</strong> הפעל Rapid PVST+; קבע CORE1 כ־Root Primary ל־VLANs, CORE2 כ־Root Secondary; PortFast ו־BPDU Guard בקצוות בלבד.</li>
+<li><strong>Inter-VLAN:</strong> צור SVI לכל VLAN על מתג L3 והפעל <code>ip routing</code>. בדוק שכל SVI עולה (צריך פורט פעיל באותו VLAN).</li>
+<li><strong>DHCP:</strong> צור pools על שרת או על מתג/נתב. אם השרת מחוץ ל־VLAN, הגדר <code>ip helper-address</code> ב־SVI.</li>
+<li><strong>OSPF:</strong> הגדר process, router-id, network statements או הפעלה על ממשק; פרסם רשתות סניף בלבד, והגדר passive-interface לרשתות משתמשים.</li>
+<li><strong>שירותים ואבטחה:</strong> הגדר DNS/WEB לפי דרישות; SSH; ACL למניעת גישה לא מורשית לשרתים ולניהול.</li>
+<li><strong>בדיקות:</strong> בצע בדיקות שכבת 1/2/3, DHCP, DNS, HTTP, OSPF, failover, וכתוב תוצאות.</li>
+<li><strong>שמירה ותיעוד:</strong> שמור את קובץ ה־pkt, צילומי מסך, טבלת כתובות, פקודות והסבר תקלות.</li>
+</ol>
+<h3 id="b1-config">5. דוגמאות CLI – תבניות להתאמה</h3>
+<h4>5.1 הגדרת בסיס ואבטחת ניהול (מתג/נתב Cisco)</h4>
+<pre><code>enable
+configure terminal
+hostname CORE1-BR1
+no ip domain-lookup
+enable secret STRONG_ENABLE_SECRET
+service password-encryption
+username admin privilege 15 secret STRONG_LOCAL_SECRET
+ip domain-name lab.local
+crypto key generate rsa modulus 1024
+ip ssh version 2
+line vty 0 4
+ login local
+ transport input ssh
+ exec-timeout 10 0
+banner motd ^CAccess permitted to authorized learners only^C
+end
+write memory</code></pre>
+<h4>5.2 יצירת VLAN והגדרת פורט Access</h4>
+<pre><code>configure terminal
+vlan 10
+ name MANAGEMENT
+vlan 20
+ name USERS
+vlan 30
+ name LAB
+vlan 40
+ name WIFI
+vlan 50
+ name SERVERS
+vlan 99
+ name NATIVE_UNUSED
+interface range fastEthernet 0/1-10
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+end</code></pre>
+<p>יש להשתמש ב־PortFast/BPDU Guard בפורטים שמחוברים לתחנות קצה בלבד, לא בקישורי Switch-to-Switch.</p>
+<h4>5.3 Trunk בין Access ל־Core</h4>
+<pre><code>configure terminal
+interface gigabitEthernet 0/1
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,50,99
+end
+show interfaces trunk
+show interfaces gigabitEthernet 0/1 switchport</code></pre>
+<h4>5.4 SVI וניתוב בין VLANs – מתג שכבה 3</h4>
+<pre><code>configure terminal
+ip routing
+interface vlan 10
+ ip address 10.1.10.1 255.255.255.0
+ no shutdown
+interface vlan 20
+ ip address 10.1.20.1 255.255.255.0
+ no shutdown
+interface vlan 30
+ ip address 10.1.30.1 255.255.255.0
+ no shutdown
+interface vlan 40
+ ip address 10.1.40.1 255.255.255.0
+ no shutdown
+interface vlan 50
+ ip address 10.1.50.1 255.255.255.0
+ no shutdown
+end
+show ip interface brief
+show ip route</code></pre>
+<h4>5.5 DHCP לדוגמה על IOS (לחלופין שירות DHCP בשרת Packet Tracer)</h4>
+<pre><code>configure terminal
+ip dhcp excluded-address 10.1.20.1 10.1.20.49
+ip dhcp pool BR1-USERS
+ network 10.1.20.0 255.255.255.0
+ default-router 10.1.20.1
+ dns-server 10.1.50.10
+ domain-name branch1.lab
+ip dhcp excluded-address 10.1.30.1 10.1.30.49
+ip dhcp pool BR1-LAB
+ network 10.1.30.0 255.255.255.0
+ default-router 10.1.30.1
+ dns-server 10.1.50.10
+end
+show ip dhcp binding
+show ip dhcp pool</code></pre>
+<h4>5.6 OSPF – קישור routed לדוגמה</h4>
+<pre><code>configure terminal
+interface gigabitEthernet 0/2
+ no switchport
+ ip address 10.1.254.2 255.255.255.252
+ no shutdown
+router ospf 10
+ router-id 1.1.1.1
+ network 10.1.254.0 0.0.0.3 area 0
+ network 10.1.10.0 0.0.0.255 area 0
+ network 10.1.20.0 0.0.0.255 area 0
+ network 10.1.30.0 0.0.0.255 area 0
+ network 10.1.40.0 0.0.0.255 area 0
+ network 10.1.50.0 0.0.0.255 area 0
+ passive-interface default
+ no passive-interface gigabitEthernet 0/2
+end
+show ip ospf neighbor
+show ip ospf interface brief
+show ip route ospf</code></pre>
+<p>אם OSPF מוגדר על R1 ולא על CORE, יש להגדיר את הצד השני בהתאם. פרסום רשתות VLAN כ־passive מאפשר להפיץ את הרשתות בלי ליצור שכנות OSPF מול תחנות קצה. בחר Router-ID ייחודי לכל נתב/מתג L3 בפרויקט.</p>
+<h4>5.7 EtherChannel L2 עם LACP – דוגמה בין שני מתגים</h4>
+<pre><code>configure terminal
+interface range gigabitEthernet 0/1-2
+ channel-group 1 mode active
+exit
+interface port-channel 1
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,50,99
+end
+show etherchannel summary
+show interfaces port-channel 1</code></pre>
+<p>חובה ששני הצדדים יהיו תואמים: מהירות/duplex, מצב switchport, native VLAN ורשימת VLANs. LACP active בצד אחד ו־active/passive בצד השני; לא לערבב PAgP עם LACP.</p>
+<h4>5.8 STP ויתירות</h4>
+<pre><code>configure terminal
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,40,50 root primary
+spanning-tree vlan 10,20,30,40,50 root secondary
+! יש לבחור root primary על CORE1 ו-root secondary על CORE2
+end
+show spanning-tree
+show spanning-tree vlan 20</code></pre>
+<h4>5.9 ACL – דוגמה להגבלת גישה לרשת הניהול</h4>
+<pre><code>configure terminal
+ip access-list standard MGMT-ONLY
+ permit 10.1.10.0 0.0.0.255
+ deny any
+line vty 0 4
+ access-class MGMT-ONLY in
+end
+show access-lists
+show running-config | section line vty</code></pre>
+<p>בדוק את ההשפעה לפני החלה: ACL שגוי על VTY עלול לנעול את המנהל מחוץ לציוד. שמור גישת קונסול ב־Packet Tracer לצורך תיקון.</p>
+<h3 id="b1-tests">6. מטריצת בדיקות קבלה ופתרון תקלות</h3>
+<table><thead><tr><th>בדיקה</th><th>פקודה/פעולה</th><th>תוצאה צפויה</th><th>אם נכשל – בדוק</th></tr></thead><tbody>
+<tr><td>מצב ממשקים</td><td><code>show ip interface brief</code></td><td>ממשקים נדרשים up/up</td><td>כבל, shutdown, VLAN/פורט</td></tr>
+<tr><td>VLAN ו־Access</td><td><code>show vlan brief</code></td><td>פורט בקבוצה הנכונה</td><td>access vlan, מצב פורט</td></tr>
+<tr><td>Trunk</td><td><code>show interfaces trunk</code></td><td>VLANs מאושרים עוברים</td><td>native/allowed mismatch</td></tr>
+<tr><td>STP</td><td><code>show spanning-tree vlan 20</code></td><td>Root ו־roles צפויים</td><td>Root ID, cost, port role</td></tr>
+<tr><td>EtherChannel</td><td><code>show etherchannel summary</code></td><td>Po1 bundled (SU/P)</td><td>אי־תאימות בין הקישורים</td></tr>
+<tr><td>שער VLAN</td><td>ping אל 10.1.X.1</td><td>תגובה מה־SVI</td><td>SVI down, VLAN חסר, routing</td></tr>
+<tr><td>DHCP</td><td>PC: DHCP; <code>show ip dhcp binding</code></td><td>כתובת, gateway, DNS תקינים</td><td>pool, excluded, helper, VLAN</td></tr>
+<tr><td>ניתוב</td><td><code>show ip route</code></td><td>רשתות מקומיות ומרוחקות</td><td>OSPF networks, passive, link</td></tr>
+<tr><td>OSPF neighbor</td><td><code>show ip ospf neighbor</code></td><td>שכנות FULL</td><td>area, mask, hello/dead, auth</td></tr>
+<tr><td>DNS/WEB</td><td>גלישה בשם שרת</td><td>שם נפתר ואתר נפתח</td><td>DNS record, service, ACL</td></tr>
+<tr><td>שרידות</td><td>כבה קישור יחיד זמנית</td><td>נתיב חלופי מתכנס</td><td>STP/Port-channel/OSPF</td></tr>
+<tr><td>SSH</td><td>SSH אל כתובת ניהול</td><td>התחברות משתמש מקומי</td><td>RSA, domain, VTY, ACL</td></tr>
+</tbody></table>
+<h3>7. מעבדות תרגול הדרגתיות</h3>
+<ol>
+<li><strong>מעבדה A – VLAN בסיסי:</strong> צור VLAN 10 ו־20, חבר שתי תחנות, ודא שהן מתקשרות באותו VLAN אך לא בין VLANs ללא ניתוב.</li>
+<li><strong>מעבדה B – Inter-VLAN:</strong> הוסף SVI והפעל ip routing; הוכח ping בין VLANs והסבר את תפקיד השער.</li>
+<li><strong>מעבדה C – DHCP:</strong> העבר תחנות ל־DHCP, בדוק lease, ושנה DNS כדי לראות השפעה.</li>
+<li><strong>מעבדה D – Trunk/STP:</strong> הוסף מתג שני, trunk, קישור כפול; בחן Root Bridge ופורט Alternate.</li>
+<li><strong>מעבדה E – EtherChannel:</strong> צמד שני קישורים עם LACP, ודא Po1, נתק אחד מהקישורים ובחן שהערוץ נשאר פעיל.</li>
+<li><strong>מעבדה F – OSPF:</strong> חבר נתב/מתג L3 לשכבת WAN, צור שכנות ופרסם VLANs; בדוק routes.</li>
+<li><strong>מעבדה G – ACL/SSH:</strong> אפשר ניהול מרשת Management בלבד, בדוק חסימה מתחנת משתמש.</li>
+<li><strong>מעבדה H – תרחיש תקלה:</strong> המר native VLAN, הסר VLAN מ־allowed, שגיאה ב־mask או ב־OSPF area; אבחן עם show ותקן.</li>
+</ol>
+<h3 id="b1-evidence">8. ספר ראיות – מה לצרף להגשה</h3>
+<ul>
+<li>תרשים טופולוגיה מלא עם שמות ציוד, ממשקים, כבלים, VLANs, כתובות ו־OSPF areas.</li>
+<li>טבלת כתובות IPv4/subnet, טבלת VLAN, טבלת קישורים ופרטי DHCP.</li>
+<li>צילום <code>show vlan brief</code>, <code>show interfaces trunk</code>, <code>show spanning-tree</code>, <code>show etherchannel summary</code>.</li>
+<li>צילום <code>show ip interface brief</code>, <code>show ip route</code>, <code>show ip ospf neighbor</code> ושכנויות FULL.</li>
+<li>צילומי מסך של PC DHCP, ping בין VLANs ובין סניפים, DNS ו־HTTP/HTTPS (לפי מימוש).</li>
+<li>בדיקת שרידות מתועדת: מה נותק, מה הייתה ההשפעה, זמן/מצב התכנסות ומה הוכח.</li>
+<li>תיעוד אבטחה: SSH עובד, Telnet חסום, ACL נבדק מול תרחיש מותר ואסור.</li>
+<li>יומן תקלות: סימפטום, בדיקות שבוצעו, ממצא, תיקון, הוכחת הצלחה.</li>
+</ul>
+<h3>9. מחוון הערכה לסניף 1 (100 נקודות)</h3>
+<table><thead><tr><th>תחום</th><th>נקודות</th><th>קריטריון</th></tr></thead><tbody>
+<tr><td>אפיון ותכנון</td><td>10</td><td>דרישות, תרשים, תכנית כתובות ללא חפיפות</td></tr><tr><td>חיווט ושמות</td><td>8</td><td>ציוד וקישורים מסומנים היטב</td></tr><tr><td>VLAN ו־Trunk</td><td>12</td><td>שיוכים נכונים, allowed/native תואמים</td></tr><tr><td>STP ואבטחת L2</td><td>10</td><td>Root מתוכנן, PortFast/BPDU Guard בקצוות</td></tr><tr><td>Inter-VLAN ו־L3</td><td>12</td><td>SVI וניתוב תקינים</td></tr><tr><td>DHCP/DNS/שירותים</td><td>10</td><td>לקוחות מקבלים הגדרות ושירותים זמינים</td></tr><tr><td>OSPF ותקשורת WAN</td><td>12</td><td>שכנות ונתיבים לרשתות נדרשות</td></tr><tr><td>EtherChannel ושרידות</td><td>10</td><td>ערוץ תקין ובדיקת כשל מתועדת</td></tr><tr><td>אבטחה ו־SSH/ACL</td><td>6</td><td>ניהול מאובטח והגבלות נבדקות</td></tr><tr><td>בדיקות וספר ראיות</td><td>10</td><td>תוצאות, screenshots ויומן תקלות</td></tr>
+</tbody></table>
+<h3>10. שאלות להגנה בעל פה</h3>
+<ul><li>מדוע מחלקים משתמשים ל־VLANs ומהו broadcast domain?</li><li>מה ההבדל בין Trunk ל־Access, ומה משמעות native VLAN?</li><li>מדוע SVI אינו עולה למרות שהוגדרה לו כתובת IP?</li><li>מה STP מונע, וכיצד נבחר Root Bridge?</li><li>מה ההבדל בין EtherChannel Layer 2 ל־Layer 3?</li><li>מה OSPF מפרסם, וכיצד מזהים שכנות FULL?</li><li>מתי נדרש DHCP Relay / ip helper-address?</li><li>כיצד ACL ו־SSH מצמצמים סיכוני ניהול?</li><li>איזו בדיקה מוכיחה שרידות ולא רק תקינות במצב רגיל?</li></ul>
+</section>
+
 <section class="card" id="workplan"><h2>שלושת מסלולי ההעמקה – בכל יחידה</h2><ol><li><b>מעבדה מעשית:</b> טופולוגיית התחלה, ציוד, משימות, בדיקות ופתרון למרצה.</li><li><b>מדריך פקודות:</b> תחביר, פרמטרים, מצב CLI, פלט צפוי ואבחון.</li><li><b>הערכה:</b> שאלות בעל פה, משימה, תקלה מכוונת ומחוון ניקוד.</li></ol><div class="note"><b>קובצי ‎.pkt:</b> האתר מספק מפרטי הקמה ותצורות טקסטואליות. את קובצי Packet Tracer עצמם יש לשמור מתוך תוכנת Cisco Packet Tracer לאחר בניית הטופולוגיה, כדי להבטיח קובץ תקין ותואם לגרסה.</div></section><section class="card" id="method"><h2>שיטת העבודה בקורס</h2><div class="good"><b>כלל מנחה:</b> הסטודנט מתכנן, מגדיר, בודק, מתעד ומסביר. אין להסתפק בהעתקת פקודות או בצילום טופולוגיה.</div><ol><li>מטרות ותנאי קדם.</li><li>הסבר כל מושג ופירוש ראשי תיבות.</li><li>תרשים טופולוגיה ותכנון לפני הגדרה.</li><li>מימוש מדורג ב־Packet Tracer.</li><li>בדיקות תקינות ופלטי show.</li><li>תרגיל עצמאי, פתרון מנחה ושאלות בוחן.</li><li>תיעוד ראיות לספר הפרויקט.</li></ol><p class="small">הקורס מבוסס על מסמך ההנחיות שהועלה (ספטמבר 2020, שאלון 735918) ועל מסמך שילוב AI. יש לוודא מול המוסד אם פורסמו עדכונים רשמיים.</p></section>
 <section class="card" id="trace"><h2>מפת דרישות מול יחידות לימוד</h2><table><tr><th>סעיפי המקור</th><th>דרישה</th><th>יחידות</th><th>ראיות</th></tr>
 <tr><td>1–4</td><td>שלושה סניפים, WAN, BGP, OSPF/EIGRP ברשת ספקים</td><td>1,3,7,8</td><td>תרשים WAN, AS, שכנויות ומסלולים</td></tr><tr><td>5–6</td><td>Collapsed Core עם מתגי L3 ויתירות שכבות 2/3</td><td>3,5,6</td><td>תרשים, STP, HSRP</td></tr><tr><td>7–8</td><td>סניף IPv6 מלא ו־OSPF רב־אזורי כולל Virtual Link</td><td>7,10</td><td>Prefix, שכנויות וניתוב IPv6</td></tr><tr><td>9–10, 22.12</td><td>אינטרנט ו־NAT סטטי, דינמי ו־Overload</td><td>8,11</td><td>טבלת תרגומים ובדיקות</td></tr><tr><td>11–18</td><td>Inside/Outside/DMZ, Firewall/ASA, SSH, STP, BPDU/Root Guard, DHCP Snooping, HSRP, WLAN</td><td>5,6,11,12</td><td>ACL, תרשימים ופלטי show</td></tr><tr><td>20–21</td><td>בכל סניף 6 מחלקות × 8 מחשבים לפחות; שירותים; DMZ ושרתים בסניף הראשי</td><td>1,2,3,9,11</td><td>רשימת ציוד, כתובות ובדיקות שירות</td></tr><tr><td>22.1–22.19</td><td>Hostname, Banner, סיסמאות, IP היררכי, SSH/AAA, VLAN/Trunk/VTP, Port Security, DHCP, ACL/CBAC, EtherChannel, ניתוב ואימייל</td><td>2,4–9,11</td><td>תצורות וראיות</td></tr><tr><td>23</td><td>תוספות: יתירות, ISP/DSL, DNS ושני WEB, Remote Access VPN</td><td>5,8,9,12</td><td>תרשים ספק ובדיקות</td></tr></table><div class="note">סעיפי 23 מוגדרים במסמך כתוספות. אין להציגם כדרישות חובה באותו מעמד ללא בדיקת הנחיות המוסד. המסמך שהועלה הוא משנת 2020.</div></section>
@@ -121,6 +422,45 @@ show etherchannel summary</pre>DHCP Snooping: הפעלת snooping ל־VLAN וס�
 <h4>א. מעבדת Packet Tracer – מעבדת STP, EtherChannel והקשחת פורטים</h4><p><b>טופולוגיית התחלה ומשימה:</b> חברו שלושה מתגים בטבעת, הגדירו Root Bridge ל־VLAN נבחר, הפעילו EtherChannel בין זוג מתגים והקשיחו פורטי קצה.</p><details><summary>פתרון למרצה – עקרונות תצורה ותוצאה צפויה</summary><p>פתרון מרצה: הגדירו root primary; ודאו שקיים נתיב חסום אחד ב־STP; הגדירו LACP בשני קצות הערוץ עם פרמטרים תואמים; הפעילו PortFast ו־BPDU Guard רק בפורטי קצה.</p></details>
 <h4>ב. מדריך פקודות – תחביר, מצב CLI ואבחון</h4><p>spanning-tree vlan <id> root primary – בחירת Root מועדף; channel-group <n> mode active – LACP במצב interface; interface port-channel <n> – ממשק הערוץ; spanning-tree portfast – האצת פורט קצה; spanning-tree bpduguard enable – הגנה מפני BPDU בפורט קצה. אימות: show spanning-tree, show etherchannel summary.</n></n></id></p><p><b>נוהל אבחון קבוע:</b> (1) ודאו שאתם במצב CLI המתאים באמצעות prompt; (2) בדקו שהממשק קיים ופעיל; (3) בדקו את ההגדרה ב־show running-config; (4) בדקו שכנות/טבלה רלוונטית; (5) בצעו Ping או בדיקת שירות; (6) שנו משתנה אחד בכל פעם ותעדו את התוצאה.</p>
 <h4>ג. שאלות בוחן, תקלה מכוונת ומחוון</h4><p>שאלות: מדוע STP חוסם קישור? מה ההבדל בין Root Guard ל־BPDU Guard? תקלה מכוונת: LACP active בצד אחד ו־on בצד השני. אבחון: show etherchannel summary ו־show interfaces.</p><p><b>מחוון יחידה:</b> Root/STP 25%; EtherChannel 25%; הגנת קצה 25%; זיהוי תקלה 25%.</p><p><b>ראיות להגשה:</b> צילום הטופולוגיה, טבלת כתובות/ממשקים רלוונטית, פלטי show לפני ואחרי, תוצאות בדיקות, תיאור התקלה, הסבר שורש התקלה והפתרון.</p></section></section>
+<section class="card advanced" id="stp-deep">
+<h2>העמקה ב־STP – תהליך הבחירה, תפקידי פורטים, תרשימים ומעבדות</h2>
+<p><span class="tag">הרחבה ליחידה 06</span><span class="tag">לימוד והגנה על פרויקט</span></p>
+<div class="note"><b>מטרת ההעמקה:</b> להבין מדוע STP בוחר נתיב מסוים, כיצד נקבע Root Bridge, מה תפקיד כל פורט ואיך הרשת מתאוששת לאחר ניתוק. התרשימים הם המחשות לוגיות; שמות הפורטים והמצבים תלויים בדגם ובגרסת Packet Tracer.</div>
+<h3>1. למה נדרש STP? – מניעת לולאת שכבה 2</h3>
+<p>קישורים עודפים בין מתגים עלולים ליצור לולאות שבהן Broadcast ו־Unknown Unicast מסתובבים שוב ושוב. התוצאה: Broadcast Storm, כפילות מסגרות וחוסר יציבות בטבלת MAC. STP משאיר טופולוגיה לוגית נטולת לולאות: נתיב עודף עשוי להישאר כגיבוי, אך אינו מעביר תעבורת משתמש במצב יציב.</p>
+<div class="diagram"><svg viewBox="0 0 760 300" role="img" aria-label="שלושה מתגים במשולש עם קישור עודף חסום על ידי STP" style="width:100%;max-width:760px;height:auto">
+<rect x="260" y="18" width="240" height="55" rx="12" fill="#dceeff" stroke="#1769aa" stroke-width="2"/><text x="380" y="51" text-anchor="middle" font-size="20" fill="#123b5d" font-weight="bold">SW1</text>
+<rect x="70" y="205" width="240" height="55" rx="12" fill="#dceeff" stroke="#1769aa" stroke-width="2"/><text x="190" y="238" text-anchor="middle" font-size="20" fill="#123b5d" font-weight="bold">SW2</text>
+<rect x="450" y="205" width="240" height="55" rx="12" fill="#dceeff" stroke="#1769aa" stroke-width="2"/><text x="570" y="238" text-anchor="middle" font-size="20" fill="#123b5d" font-weight="bold">SW3</text>
+<line x1="300" y1="75" x2="205" y2="200" stroke="#1769aa" stroke-width="5"/><line x1="460" y1="75" x2="555" y2="200" stroke="#1769aa" stroke-width="5"/><line x1="310" y1="232" x2="450" y2="232" stroke="#b42318" stroke-width="5" stroke-dasharray="10 7"/>
+<rect x="325" y="190" width="110" height="30" rx="8" fill="#fee2e2" stroke="#b42318"/><text x="380" y="210" text-anchor="middle" font-size="15" fill="#991b1b" font-weight="bold">חסום לוגית</text><text x="380" y="285" text-anchor="middle" font-size="15" fill="#334155">קישור עודף נשמר כגיבוי; STP מונע לולאה</text></svg><p class="small">המחשה בלבד: בפועל STP מחשב Root, Root Port ו־Designated Port לכל עץ/VLAN בהתאם לתצורה.</p></div>
+<h3>2. בחירת Root Bridge – כלל Bridge ID</h3><ol><li>המתגים מחליפים הודעות BPDU.</li><li>Root Bridge נבחר לפי Bridge ID הנמוך ביותר.</li><li>Bridge ID מורכב מ־Priority (כולל Extended System ID לפי VLAN במימושים נפוצים) ומ־MAC Address.</li><li>Priority נמוך יותר עדיף; אם Priority שווה, MAC נמוך יותר מכריע. במימוש Cisco נפוץ ברירת המחדל היא 32768.</li><li>בתכנון רשת יש לקבוע Root ראשי ו־Root משני ולא להשאיר את הבחירה ליד המקרה.</li></ol>
+<div class="diagram"><svg viewBox="0 0 760 300" role="img" aria-label="Root Bridge בראש ו-Root Port במתגים האחרים" style="width:100%;max-width:760px;height:auto"><rect x="250" y="20" width="260" height="72" rx="12" fill="#d9fbe8" stroke="#16845b" stroke-width="3"/><text x="380" y="48" text-anchor="middle" font-size="18" font-weight="bold" fill="#14532d">SW1 – ROOT BRIDGE</text><text x="380" y="72" text-anchor="middle" font-size="15" fill="#14532d">Bridge ID הנמוך ביותר</text><rect x="60" y="220" width="260" height="65" rx="12" fill="#dceeff" stroke="#1769aa" stroke-width="2"/><text x="190" y="250" text-anchor="middle" font-size="18" font-weight="bold" fill="#123b5d">SW2 · Root Port → SW1</text><rect x="440" y="220" width="260" height="65" rx="12" fill="#dceeff" stroke="#1769aa" stroke-width="2"/><text x="570" y="250" text-anchor="middle" font-size="18" font-weight="bold" fill="#123b5d">SW3 · Root Port → SW1</text><line x1="300" y1="95" x2="210" y2="215" stroke="#16845b" stroke-width="5"/><line x1="460" y1="95" x2="550" y2="215" stroke="#16845b" stroke-width="5"/></svg></div>
+<h3>3. תפקידי פורטים ומצבים</h3><table><tr><th>תפקיד/מצב</th><th>משמעות</th><th>הערה</th></tr><tr><td>Root Port (RP)</td><td>הפורט בעל הנתיב הטוב ביותר של מתג שאינו Root אל ה־Root Bridge; אחד לכל מתג לא־Root בכל עץ.</td><td>נבדק בפלט STP</td></tr><tr><td>Designated Port (DP)</td><td>הפורט שנבחר להעביר תעבורה עבור מקטע LAN מסוים.</td><td>אחד לכל מקטע</td></tr><tr><td>Alternate</td><td>נתיב חלופי אל Root שאינו מעביר תעבורה במצב RSTP יציב.</td><td>תפקיד RSTP</td></tr><tr><td>Blocking / Discarding</td><td>פורט שאינו מעביר מסגרות משתמש; מונע לולאה.</td><td>לא בהכרח תקלה</td></tr><tr><td>Listening / Learning / Forwarding</td><td>מצבים בתהליך STP קלאסי: האזנה, למידת MAC, העברה.</td><td>הבחינו מ־RSTP</td></tr></table>
+<h3>4. בחירת Root Port ועלות נתיב (Root Path Cost)</h3><p>המתג בוחר את הנתיב בעל Root Path Cost המצטבר הנמוך ביותר. במקרה שוויון, הפרוטוקול משתמש בפרטי BPDU נוספים, לרבות Bridge ID שכן ו־Port ID. אין להניח שהנתיב הקצר במספר מתגים הוא תמיד הנתיב המועדף.</p><table><tr><th>נתיב לדוגמה</th><th>עלות מצטברת לדוגמה</th><th>תוצאה</th></tr><tr><td>SW2 → SW1 דרך 1Gbps</td><td>4 (עלות נפוצה לדוגמה)</td><td>מועדף</td></tr><tr><td>SW2 → SW3 → SW1 דרך שני קישורי 100Mbps</td><td>19 + 19 = 38</td><td>פחות מועדף</td></tr></table><div class="note">הערכים להמחשה בלבד; שיטת עלויות, הגדרה ידנית ודגם עשויים לשנות את הפלט.</div>
+<h3>5. STP / RSTP / PVST+ / Rapid PVST+</h3><table><tr><th>פרוטוקול</th><th>עיקרון</th><th>דגש</th></tr><tr><td>STP (802.1D)</td><td>מניעת לולאות, התכנסות מסורתית.</td><td>Listening/Learning/Forwarding</td></tr><tr><td>RSTP (802.1w)</td><td>התכנסות מהירה יותר ומנגנוני מעבר משופרים.</td><td>Alternate, Discarding</td></tr><tr><td>PVST+</td><td>עץ נפרד לכל VLAN במימוש Cisco.</td><td>Root שונה ל־VLAN יכול לאזן תעבורה</td></tr><tr><td>Rapid PVST+</td><td>RSTP נפרד לכל VLAN במימוש Cisco.</td><td>תמיכה תלויה דגם/גרסה</td></tr></table>
+<h3>6. פקודות לקביעת Root ולבדיקה</h3><pre>! על המתג המתוכנן להיות Root עבור VLAN 10
+Switch(config)# spanning-tree vlan 10 root primary
+
+! על מתג הגיבוי
+Switch(config)# spanning-tree vlan 10 root secondary
+
+! פקודות בדיקה
+Switch# show spanning-tree vlan 10
+Switch# show spanning-tree root
+Switch# show spanning-tree summary</pre><p class="small">אפשר לקבוע Priority מפורש, לדוגמה spanning-tree vlan 10 priority 24576. ערכי Priority חוקיים במדרגות של 4096; בדקו תמיכה והקשר VLAN בדגם שלכם.</p>
+<h3>7. מנגנוני הגנה – תפקידים שונים</h3><table><tr><th>מנגנון</th><th>שימוש</th><th>חשוב לזכור</th></tr><tr><td>PortFast</td><td>פורט Access לקצה (מחשב/מדפסת/שרת).</td><td>לא להפעיל על קישור מתגים רגיל.</td></tr><tr><td>BPDU Guard</td><td>פורט קצה עם PortFast; קבלת BPDU עשויה להביא ל־err-disabled.</td><td>מגן מפני חיבור מתג לא צפוי לפורט קצה.</td></tr><tr><td>Root Guard</td><td>מונע Superior BPDU דרך פורט מוגן שיגרום ל־Root לא רצוי.</td><td>אינו תחליף ל־BPDU Guard.</td></tr><tr><td>Loop Guard</td><td>מסייע למנוע מעבר שגוי ל־Forwarding כש־BPDU מפסיקים להגיע בנתיב שאמור לקבלם.</td><td>תמיכה תלויה ציוד.</td></tr><tr><td>UDLD</td><td>זיהוי קישור חד־כיווני במערכות נתמכות.</td><td>מנגנון משלים, לא STP.</td></tr></table>
+<h3>8. תרשים פורט קצה מוגן</h3><div class="diagram"><svg viewBox="0 0 760 250" role="img" aria-label="מתג גישה מחובר למחשב בפורט PortFast ו-BPDU Guard ולמתג upstream" style="width:100%;max-width:760px;height:auto"><rect x="250" y="20" width="260" height="65" rx="12" fill="#dceeff" stroke="#1769aa" stroke-width="2"/><text x="380" y="48" text-anchor="middle" font-size="19" font-weight="bold" fill="#123b5d">SW-ACCESS</text><text x="380" y="70" text-anchor="middle" font-size="15" fill="#123b5d">Uplink: STP רגיל</text><rect x="40" y="165" width="300" height="65" rx="12" fill="#fef3c7" stroke="#b7791f" stroke-width="2"/><text x="190" y="193" text-anchor="middle" font-size="18" font-weight="bold" fill="#78350f">PC / Printer</text><text x="190" y="215" text-anchor="middle" font-size="15" fill="#78350f">Access + PortFast + BPDU Guard</text><rect x="420" y="165" width="300" height="65" rx="12" fill="#d9fbe8" stroke="#16845b" stroke-width="2"/><text x="570" y="193" text-anchor="middle" font-size="18" font-weight="bold" fill="#14532d">Switch upstream</text><text x="570" y="215" text-anchor="middle" font-size="15" fill="#14532d">Uplink STP-aware</text><line x1="300" y1="85" x2="220" y2="160" stroke="#b7791f" stroke-width="4"/><line x1="460" y1="85" x2="540" y2="160" stroke="#16845b" stroke-width="4"/></svg></div>
+<h3>9. מעבדה מודרכת – Root ונתיב חלופי</h3><p><b>ציוד:</b> שלושה מתגים (למשל 2960 אם זמין), VLAN 10 וקישורים היוצרים משולש.</p><ol><li>חברו SW1–SW2, SW1–SW3, SW2–SW3.</li><li>הגדירו VLAN 10 וקישורי Trunk לפי הדגם.</li><li>קבעו SW1 כ־Root Primary ו־SW2 כ־Root Secondary.</li><li>בכל מתג הריצו show spanning-tree vlan 10 ורשמו Root ID, Root Port, Designated Port ו־Alternate/Blocking.</li><li>נתקו קישור פעיל, המתינו להתכנסות, בדקו את הנתיב החלופי; חברו מחדש ובדקו.</li></ol><details><summary>פתרון מנחה למרצה</summary><p>SW1 אמור להופיע כ־Root Bridge. SW2 ו־SW3 בוחרים Root Port לכיוון SW1. בקישור SW2–SW3 ייבחר Designated בקצה אחד ו־Alternate/Blocking בקצה השני, בהתאם ל־Bridge ID, Port ID ועלויות. יש לאמת את התפקידים בפלט הממשי; אין לקבע מראש ממשק חסום בלי לחשב את הנתונים.</p></details>
+<h3>10. מעבדת אבחון – תקלות STP</h3><table><tr><th>תסמין</th><th>בדיקה</th><th>כיוון פתרון</th></tr><tr><td>Root אינו המתג המתוכנן</td><td>show spanning-tree root; show spanning-tree vlan 10</td><td>בדקו Priority, VLAN ו־BPDU.</td></tr><tr><td>פורט Blocking/Discarding</td><td>בדקו Role, Root Path Cost, VLAN וקישוריות.</td><td>Blocking עשוי להיות תקין; אל תפתחו ידנית בלי ניתוח.</td></tr><tr><td>פורט קצה err-disabled</td><td>show interfaces status err-disabled; show logging</td><td>בדקו BPDU Guard וסיבת החיבור; תקנו לפני החזרה.</td></tr><tr><td>התכנסות איטית</td><td>בדקו STP קלאסי/RSTP ופורט קצה.</td><td>שקלו RSTP רק אם נתמך ומאושר.</td></tr><tr><td>EtherChannel אינו מתאגד</td><td>show etherchannel summary; show interfaces trunk</td><td>בדקו mode, VLAN, trunk/access, speed/duplex וחברי הקבוצה.</td></tr></table><pre>Switch# show spanning-tree vlan 10
+Switch# show spanning-tree root
+Switch# show spanning-tree detail
+Switch# show interfaces status
+Switch# show etherchannel summary
+Switch# show logging</pre>
+<h3>11. שאלות הגנה</h3><ul><li>מדוע נדרשת מניעת לולאות בשכבה 2 גם כשקיים ניתוב שכבה 3?</li><li>מהו Bridge ID ומה משפיע על בחירת Root?</li><li>הבדל בין Root Port, Designated Port ו־Alternate Port?</li><li>מדוע Blocking אינו בהכרח תקלה?</li><li>הבדל בין BPDU Guard ל־Root Guard?</li><li>הבדל בין STP קלאסי ל־RSTP?</li><li>מה יקרה אם Root Bridge יכבה?</li><li>כיצד EtherChannel נתפס בעץ STP: קישור לוגי אחד או מספר קישורים עצמאיים?</li></ul><div class="good"><b>קריטריוני הצלחה:</b> הסטודנט מסביר את בחירת Root, מזהה תפקידי פורטים מתוך show, קובע Root ראשי/משני, מדגים Failover, מפעיל הגנת קצה במקום המתאים ומתעד לפני/אחרי.</div>
+</section>
+
 <section class="card" id="u7"><h2>OSPF רב־אזורי, Virtual Link וניתוב פנימי</h2><span class="tag">תוצר: ניתוב פנימי דינמי</span>
 <h3>מושגים ופירושים</h3><p>OSPF = Open Shortest Path First, ניתוב Link-State; Area = אזור; Area 0 = Backbone; ABR = Area Border Router; Virtual Link = קישור לוגי ל־Area 0 דרך Transit Area; EIGRP = פרוטוקול ניתוב פנימי של Cisco; Passive Interface = ללא שכנות בממשק; Summarization = סיכום מסלולים.</p><h3>הסבר והנחיה למרצה</h3><p>OSPF בונה תמונת טופולוגיה ומחשב מסלולים. Area 0 הוא עמוד השדרה. Virtual Link הוא פתרון לחיבור אזור שאינו מחובר ישירות ל־Area 0, דרך אזור מעבר; עדיף תכנון Backbone תקין כאשר אפשר.</p>
 <h3>טופולוגיה / המחשה</h3><div class="diagram"><div class="diagram"><div class="node">Area 1</div> ⇄ <div class="node">Area 0 Backbone</div> ⇄ <div class="node">Area 2</div><p>ABR בכל גבול אזור</p></div></div><h3>תכנון ומימוש לדוגמה</h3><pre>router ospf 10
@@ -213,6 +553,52 @@ show access-lists</pre>יש להתאים סדר, כתובות, DNS/DHCP, כיו�
 <h4>א. מעבדת Packet Tracer – מעבדת WLAN, אינטגרציה ותרחישי תקלה</h4><p><b>טופולוגיית התחלה ומשימה:</b> הגדירו SSID לעובדים ו־SSID לאורחים, שייכו לרשתות/VLAN נפרדות לפי יכולת הדגם, ובנו מטריצת בדיקות לכל שירותי הארגון.</p><details><summary>פתרון למרצה – עקרונות תצורה ותוצאה צפויה</summary><p>פתרון מרצה: עובד מקבל כתובת מתאימה וניגש למשאבים מורשים; אורח מקבל כתובת נפרדת ואינו מגיע לשרתים פנימיים. בדקו WAN, VPN, DHCP, DNS, WEB, EMAIL, NTP, יתירות ו־Failover.</p></details>
 <h4>ב. מדריך פקודות – תחביר, מצב CLI ואבחון</h4><p>פקודות אבחון מסכמות: show ip interface brief; show vlan brief; show interfaces trunk; show ip route; show ip ospf neighbor; show standby brief; show access-lists; show ip nat translations. בחרו פקודה לפי שכבת התקלה ולא באופן אקראי.</p><p><b>נוהל אבחון קבוע:</b> (1) ודאו שאתם במצב CLI המתאים באמצעות prompt; (2) בדקו שהממשק קיים ופעיל; (3) בדקו את ההגדרה ב־show running-config; (4) בדקו שכנות/טבלה רלוונטית; (5) בצעו Ping או בדיקת שירות; (6) שנו משתנה אחד בכל פעם ותעדו את התוצאה.</p>
 <h4>ג. שאלות בוחן, תקלה מכוונת ומחוון</h4><p>שאלות: כיצד מוכיחים בידוד אורחים? מהו Acceptance Test? תקלה מכוונת: אורח מקבל VLAN עובדים, DNS שגוי או uplink מושבת. הסטודנט יאתר, יתקן ויתעד לפני/אחרי.</p><p><b>מחוון יחידה:</b> אבטחת WLAN 20%; מטריצת בדיקות 25%; איתור תקלות 30%; תיעוד ראיות 15%; הצגה מקצועית 10%.</p><p><b>ראיות להגשה:</b> צילום הטופולוגיה, טבלת כתובות/ממשקים רלוונטית, פלטי show לפני ואחרי, תוצאות בדיקות, תיאור התקלה, הסבר שורש התקלה והפתרון.</p></section></section>
+<section class="card advanced" id="integration">
+<h2>תרחישי אינטגרציה מתקדמים – EtherChannel בשכבה 2 ובשכבה 3, OSPF ויתירות</h2>
+<p>היחידה מחברת את הנושאים שנלמדו לפרויקט ארגוני אחד. יש לממש בשלבים, לבצע בדיקות אחרי כל שלב, ולתעד את התוצאות. אין להתחיל בפקודות לפני שכתובות ה־IP, ה־VLAN והקישורים סומנו בתרשים.</p>
+<div class="good"><b>מטרות:</b> להקים קישור מאוגד באמצעות LACP, להבחין בין Port-Channel בשכבה 2 לבין קישור מנותב בשכבה 3, לשלב OSPF בין נתבים/מתגי L3, ולבדוק שרידות בעת ניתוק קישור או רכיב.</div>
+<h3>1. EtherChannel שכבה 2 – מתגים, Trunk ו־LACP</h3>
+<div class="diagram"><svg viewBox="0 0 720 255" role="img" aria-label="תרשים EtherChannel שכבה 2 בין שני מתגים עם שני קישורים פיזיים המאוגדים לקישור Port-Channel trunk" style="width:100%;max-width:720px;height:auto"><rect x="35" y="35" width="180" height="75" rx="12" fill="#dceeff" stroke="#1769aa" stroke-width="3"/><text x="125" y="65" font-size="20" text-anchor="middle" fill="#123b5d">SW1</text><text x="125" y="91" font-size="15" text-anchor="middle" fill="#123b5d">Layer 2 Switch</text><rect x="505" y="35" width="180" height="75" rx="12" fill="#dceeff" stroke="#1769aa" stroke-width="3"/><text x="595" y="65" font-size="20" text-anchor="middle" fill="#123b5d">SW2</text><text x="595" y="91" font-size="15" text-anchor="middle" fill="#123b5d">Layer 2 Switch</text><line x1="215" y1="55" x2="505" y2="55" stroke="#16845b" stroke-width="5"/><line x1="215" y1="88" x2="505" y2="88" stroke="#16845b" stroke-width="5"/><text x="360" y="42" font-size="14" text-anchor="middle" fill="#145b36">Gi0/1</text><text x="360" y="110" font-size="14" text-anchor="middle" fill="#145b36">Gi0/2</text><rect x="250" y="140" width="220" height="55" rx="10" fill="#e8f7ef" stroke="#16845b" stroke-width="2"/><text x="360" y="163" font-size="18" text-anchor="middle" fill="#145b36">Port-Channel 1</text><text x="360" y="184" font-size="14" text-anchor="middle" fill="#145b36">LACP · Trunk · VLANs</text><path d="M360 115 V140" stroke="#16845b" stroke-width="2" stroke-dasharray="5 4"/><text x="360" y="230" font-size="15" text-anchor="middle" fill="#202b38">שני הקישורים הפיזיים פועלים כקישור לוגי אחד; STP רואה את ה־Port-Channel</text></svg></div>
+<p><b>הסבר:</b> חברו בין המתגים לפחות שני ממשקים תואמים. ב־LACP, מצב <code>active</code> יוזם משא ומתן; <code>passive</code> מגיב. שני הצדדים צריכים להיות תואמים במהירות, Duplex, מצב Layer 2, VLANs ו־Trunk. לא מגדירים כתובת IP על Port-Channel בשכבה 2.</p>
+<details><summary>דוגמת הגדרה – LACP Layer 2 (יש להתאים מספרי ממשקים לדגם)</summary><pre>interface range gigabitEthernet0/1 - 2
+ switchport
+ switchport mode trunk
+ channel-group 1 mode active
+ no shutdown
+!
+interface port-channel1
+ switchport
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+ no shutdown</pre><p>יש לוודא שהגדרות trunk ו־VLAN תואמות בשני הצדדים; פקודות מסוימות משתנות בין דגמי מתגים ובין IOS.</p></details>
+<h3>2. EtherChannel שכבה 3 – קישור מנותב בין מתגי L3/נתבים</h3>
+<div class="diagram"><svg viewBox="0 0 720 205" role="img" aria-label="תרשים EtherChannel Layer 3 routed Port Channel עם כתובות IP משני צדי הקישור" style="width:100%;max-width:720px;height:auto"><rect x="35" y="45" width="190" height="80" rx="12" fill="#dceeff" stroke="#1769aa" stroke-width="3"/><text x="130" y="75" font-size="20" text-anchor="middle" fill="#123b5d">CORE1 (L3)</text><text x="130" y="102" font-size="15" text-anchor="middle" fill="#123b5d">10.0.0.1/30</text><rect x="495" y="45" width="190" height="80" rx="12" fill="#dceeff" stroke="#1769aa" stroke-width="3"/><text x="590" y="75" font-size="20" text-anchor="middle" fill="#123b5d">CORE2 (L3)</text><text x="590" y="102" font-size="15" text-anchor="middle" fill="#123b5d">10.0.0.2/30</text><line x1="225" y1="65" x2="495" y2="65" stroke="#1769aa" stroke-width="5"/><line x1="225" y1="105" x2="495" y2="105" stroke="#1769aa" stroke-width="5"/><rect x="270" y="145" width="180" height="45" rx="9" fill="#fff6df" stroke="#c18a19" stroke-width="2"/><text x="360" y="173" font-size="17" text-anchor="middle" fill="#75520c">Port-Channel 10 · Routed</text></svg></div>
+<details><summary>דוגמת הגדרה – LACP Layer 3</summary><pre>interface range gigabitEthernet0/1 - 2
+ no switchport
+ channel-group 10 mode active
+ no shutdown
+!
+interface port-channel10
+ no switchport
+ ip address 10.0.0.1 255.255.255.252
+ no shutdown</pre><p>בצד השני יש להגדיר כתובת מאותה רשת /30 (בדוגמה 10.0.0.2/30). יש לבדוק תמיכת EtherChannel בשכבה 3 במכשיר ובגרסת Packet Tracer.</p></details>
+<h3>3. חיבור בין שלושת הסניפים – Collapsed Core, OSPF ויתירות</h3>
+<div class="diagram"><svg viewBox="0 0 760 350" role="img" aria-label="תרשים ארגון עם שלושה סניפים, זוג מתגי Core L3, EtherChannel, OSPF וקישורי WAN" style="width:100%;max-width:760px;height:auto"><rect x="260" y="20" width="240" height="62" rx="10" fill="#e8f7ef" stroke="#16845b" stroke-width="2"/><text x="380" y="45" font-size="18" text-anchor="middle" fill="#145b36">סניף ראשי · Core L3</text><text x="380" y="67" font-size="14" text-anchor="middle" fill="#145b36">HSRP · EtherChannel · OSPF</text><rect x="35" y="230" width="200" height="70" rx="10" fill="#dceeff" stroke="#1769aa" stroke-width="2"/><text x="135" y="258" font-size="18" text-anchor="middle" fill="#123b5d">סניף 2</text><text x="135" y="281" font-size="14" text-anchor="middle" fill="#123b5d">VLAN · EIGRP/OSPF לפי תכנון</text><rect x="280" y="230" width="200" height="70" rx="10" fill="#dceeff" stroke="#1769aa" stroke-width="2"/><text x="380" y="258" font-size="18" text-anchor="middle" fill="#123b5d">סניף 3</text><text x="380" y="281" font-size="14" text-anchor="middle" fill="#123b5d">VLAN · ניתוב פנימי</text><rect x="525" y="230" width="200" height="70" rx="10" fill="#dceeff" stroke="#1769aa" stroke-width="2"/><text x="625" y="258" font-size="18" text-anchor="middle" fill="#123b5d">ISP / WAN</text><text x="625" y="281" font-size="14" text-anchor="middle" fill="#123b5d">eBGP · VPN לפי דרישה</text><path d="M320 82 L135 230" stroke="#1769aa" stroke-width="3"/><path d="M380 82 L380 230" stroke="#1769aa" stroke-width="3"/><path d="M440 82 L625 230" stroke="#1769aa" stroke-width="3"/><text x="215" y="150" font-size="15" fill="#14547f" text-anchor="middle">OSPF/WAN</text><text x="520" y="150" font-size="15" fill="#14547f" text-anchor="middle">OSPF / eBGP</text><rect x="260" y="105" width="240" height="70" rx="10" fill="#fff6df" stroke="#c18a19" stroke-width="2"/><text x="380" y="132" font-size="17" text-anchor="middle" fill="#75520c">נתיבי גיבוי</text><text x="380" y="155" font-size="14" text-anchor="middle" fill="#75520c">בדיקת ניתוק והחזרת קישור</text><path d="M135 300 Q380 340 625 300" stroke="#c18a19" stroke-width="2" stroke-dasharray="7 5" fill="none"/><text x="380" y="333" font-size="14" text-anchor="middle" fill="#75520c">המסלולים והפרוטוקולים המדויקים נקבעים לפי אפיון הפרויקט</text></svg></div>
+<div class="note"><b>הבהרה תכנונית:</b> תרשים זה הוא המחשה ארכיטקטונית ולא תצורה סופית. אין לערבב EIGRP ו־OSPF באותו תחום ללא תכנון/redistribution מפורש. יש לקבוע לכל קישור WAN כתובות, אזור OSPF או AS, שכנויות ונתיב חלופי בהתאם לדרישות המסמך.</div>
+<h3>4. בדיקות CLI לאחר המימוש</h3><pre>show etherchannel summary
+show interfaces port-channel 1
+show interfaces trunk
+show spanning-tree vlan 10
+show ip ospf neighbor
+show ip route
+show standby brief
+ping &lt;כתובת יעד&gt;
+traceroute &lt;כתובת יעד&gt;</pre>
+<table><tr><th>בדיקה</th><th>תוצאה מצופה</th><th>אם נכשל – בדיקה ראשונה</th></tr><tr><td>EtherChannel</td><td>כל החברים מסומנים bundled (P), Port-Channel up</td><td>מצב LACP, התאמת trunk/VLAN, speed/duplex</td></tr><tr><td>STP</td><td>Root Bridge/Root Port בהתאם לתכנון; אין לולאה</td><td>Bridge ID, cost, מצב קישור ו־Port-Channel</td></tr><tr><td>OSPF</td><td>שכנות במצב FULL (לפי סוג הקישור)</td><td>כתובות/mask, area, timers, network statements, passive-interface</td></tr><tr><td>HSRP</td><td>Active/Standby וה־Virtual IP זמין</td><td>קבוצת HSRP, priority, preempt, VLAN/SVI</td></tr><tr><td>שרידות</td><td>ניתוק קישור יחיד אינו מנתק את השירות, בהתאם לתכנון</td><td>נתיב חלופי, convergence, EtherChannel חברים, שכנות ניתוב</td></tr></table>
+<h3>5. מעבדת שרידות – תרחיש מדורג</h3><ol><li>שמרו קובץ Packet Tracer בשם <b>baseline</b> לפני שינוי.</li><li>בדקו ping רציף בין מחשב בסניף 2 לשרת בסניף הראשי, ורשמו מצב התחלתי.</li><li>נתקו כבל אחד מתוך EtherChannel. בדקו שה־Port-Channel נשאר פעיל ושירותים ממשיכים.</li><li>החזירו את הכבל, המתינו להתייצבות, ובדקו פלטי show.</li><li>נתקו קישור WAN ראשי (רק אם קיים נתיב גיבוי). תעדו שינוי שכנות/מסלול וזמן התאוששות שנמדד בפועל.</li><li>החזירו קישור ובדקו שהמסלול חוזר למצב המתוכנן.</li><li>צלמו לפני/אחרי: topology, EtherChannel summary, OSPF neighbor, route table, ping/traceroute.</li></ol>
+<h3>6. תיעוד בספר הפרויקט – ראיות נדרשות</h3><ul><li>תרשים פיזי ותרשים לוגי עם שמות ציוד, ממשקים, VLANs, כתובות, אזורי OSPF/AS.</li><li>טבלת EtherChannel: מזהה Port-Channel, חברים פיזיים, פרוטוקול, mode, שכבה, VLANs או IP.</li><li>טבלת שכנויות ונתיבים: מקור, יעד, פרוטוקול, next-hop, נתיב חלופי.</li><li>פלטי show לפני ואחרי תרחיש הכשל, תוצאות ping/traceroute והסבר קצר.</li><li>רישום תקלות שנתגלו, אבחון, תיקון, ומה למד הסטודנט.</li></ul>
+</section>
+<section class="card advanced" id="validation"><h2>מטריצת בדיקות וקבלה – פרויקט רשתות מקצה לקצה</h2><p>מטריצה זו מרכזת את הבדיקות לכל שכבות הפרויקט כדי לוודא שכל יחידה אינה נשארת רק בגדר תצורה.</p><table><tr><th>תחום</th><th>בדיקת קבלה</th><th>ראיה לתיק הפרויקט</th></tr><tr><td>כתובות/VLAN</td><td>כל תחנת קצה ב־VLAN וב־subnet הנכונים; שער ברירת מחדל תקין</td><td>טבלת IP/VLAN, פלט show vlan brief</td></tr><tr><td>Trunk/STP</td><td>VLANs מורשים; Root ופורטים בהתאם לתרשים; אין לולאה</td><td>show interfaces trunk, show spanning-tree</td></tr><tr><td>EtherChannel</td><td>קישור מאוגד עולה; ניתוק חבר יחיד שומר על הקישור הלוגי</td><td>show etherchannel summary ותיעוד כשל</td></tr><tr><td>Inter-VLAN/HSRP</td><td>תקשורת בין VLANs; שער וירטואלי פעיל; failover נבדק</td><td>show ip interface brief, show standby brief, ping</td></tr><tr><td>OSPF/EIGRP/BGP</td><td>שכנויות לפי התכנון; routes נכנסים לטבלה; נתיב חלופי נבדק</td><td>show ip protocols, neighbors, route</td></tr><tr><td>שירותים</td><td>DHCP, DNS, WEB, EMAIL וכד' נבדקים מלקוח מתאים</td><td>תוצאות הקצאה, name resolution, גישה לשירות</td></tr><tr><td>אבטחה/DMZ</td><td>תעבורה מורשית עוברת; תעבורה אסורה נחסמת; SSH/AAA בהתאם</td><td>ACL/NAT translations, בדיקות חיוביות ושליליות</td></tr><tr><td>WLAN/IPv6</td><td>שיוך לקוח, כתובת, שער, ותקשורת IPv6 לפי התכנון</td><td>פרטי לקוח, ping IPv6, טבלת ניתוב</td></tr><tr><td>תיעוד והגנה</td><td>כל דרישה ממופה לבדיקה ולראיה; הסטודנט מסביר החלטות</td><td>ספר פרויקט, צילומי מסך, תרשים, תשובות בעל פה</td></tr></table><div class="good"><b>תהליך קבלה מומלץ:</b> (1) בדיקת קישוריות מקומית, (2) בדיקת VLAN ושער, (3) בדיקת ניתוב, (4) בדיקת שירותים, (5) בדיקת אבטחה, (6) תרחיש כשל, (7) תיעוד והגנה.</div></section>
 <section class="card" id="book"><h2>ספר הפרויקט – המבנה לפי מסמך ההנחיות</h2><p>לפי המסמך שהועלה, ספר הפרויקט מהווה 30% מהציון הסופי וכולל את הנושאים שבוצעו בפועל בסימולטור.</p><ol><li>דף שער: מוסד, שם פרויקט, מגיש, ת״ז, שנה ומנחה.</li><li>תוכן עניינים.</li><li>מבוא.</li><li>אודות החברה.</li><li>דרישות הארגון מהרשת.</li><li>בחירות וחלופות.</li><li>רשימת סניפים ופירוט מחלקות.</li><li>טופולוגיה פיזית – מומלץ שרטוטי מבנים מציאותיים.</li><li>טופולוגיה לוגית.</li><li>חלוקת ציוד.</li><li>מפרט ציוד.</li><li>טבלת שמות להתקנים ופירוש הקיצורים.</li><li>טבלאות VLAN/IP.</li><li>טבלת סיסמאות – אין להפיץ סודות אמיתיים.</li><li>טבלת אימיילים.</li><li>פקודות.</li><li>ביבליוגרפיה.</li></ol><div class="note">כל פרק חייב לשקף את המימוש בפועל. הבחינו בין תוכנן, הוגדר, נבדק בהצלחה ולא נתמך בסימולטור.</div></section>
 <section class="card" id="ai"><h2>שילוב AI ו־VIBE CODING</h2><p>מסמך "שילוב AI בפרויקט" מדגיש שימוש בכלי AI, VIBE CODING, חשיבה יצירתית ופתרון בעיות. יש לתעד מה הציע הכלי, מה הסטודנט שינה וכיצד אימת.</p><h3>פרומפט לתכנון</h3><pre>פעל כמדריך רשתות. נתח את דרישות הארגון שאצרף.
 אל תמציא נתונים חסרים; הפרד הנחות משאלות.
@@ -242,7 +628,7 @@ show access-lists</pre>יש להתאים סדר, כתובות, DNS/DHCP, כיו�
 <details><summary>VTP</summary><p>VLAN Trunking Protocol – הפצת מידע VLAN בין מתגי Cisco.</p></details>
 <details><summary>VIBE CODING</summary><p>שימוש בשפה טבעית ובכלי AI ליצירת קוד/תצורה, תוך בדיקה והבנה אנושית.</p></details></div></section>
 <section class="card" id="refs"><h2>מקורות והערות מקצועיות</h2><ol><li>הנחיות לפרויקט גמר להנדסאים – י״ד רשתות תקשורת, מנהל מדע וטכנולוגיה, ספטמבר 2020, שאלון 735918 – המסמך שסופק בשיחה.</li><li>שילוב AI בפרויקט – המסמך שסופק בשיחה.</li><li><a href="https://www.netacad.com/" target="_blank">Cisco Networking Academy</a></li><li><a href="https://www.cisco.com/c/en/us/support/docs.html" target="_blank">Cisco Documentation</a></li><li><a href="https://www.rfc-editor.org/" target="_blank">RFC Editor</a></li><li><a href="https://skillsforall.com/" target="_blank">Cisco Skills for All</a></li></ol><div class="note"><b>תאימות:</b> Packet Tracer אינו מממש כל תכונה של ציוד אמיתי. התמיכה תלויה בגרסה ובדגם. אם פקודה נדחית, בדקו דגם, מצב CLI ותחביר. אם תכונה אינה נתמכת, תעדו מגבלה ואל תטענו למימוש שלא בוצע. כל כתובות הדוגמה הן לצורכי לימוד בלבד.</div></section>
-<section class="card advanced" id="lab75a"><h2>מעבדה ייעודית – בניית סניף 2: תכנון VLAN, VTP, Trunk ו־STP</h2>
+</section>N, VTP, Trunk ו־STP</h2>
 <p><span class="tag">שיוך לימודי: יחידה 04 – VLAN ו־Trunk</span><span class="tag">יחידה 06 – STP ו־EtherChannel</span><span class="tag">יחידה 09 – DHCP</span><span class="tag">הרחבה: יחידה 05 – HSRP</span></p>
 <div class="good"><b>מטרת המעבדה:</b> להקים סניף בעל שני מתגי שכבה 3, שלושה מתגי גישה ומתג חוות שרתים. להגדיר VLAN למחלקות, הפצת VLAN באמצעות VTP, קישורי Trunk, מניעת לולאות באמצעות STP, ולספק כתובות באמצעות DHCP. HSRP מוצג כהמשך בחלק הבא, ולא כחלק שכבר הושלם במעבדה זו.</div>
 <section aria-label="תמונות ההנחיות המקוריות" class="source-gallery">
